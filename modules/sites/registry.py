@@ -81,8 +81,8 @@ class SiteRegistry:
 
     def __init__(self):
         self._sites: Dict[str, BaseSiteModule] = {}
-        from config.settings import SEED_PUCP_DEFAULTS
-        if SEED_PUCP_DEFAULTS:
+        from config.settings import SEED_DEMO_DEFAULTS
+        if SEED_DEMO_DEFAULTS:
             self.register(CalidadTISite())
             self.register(MarketingSite())
         self.load_from_db()

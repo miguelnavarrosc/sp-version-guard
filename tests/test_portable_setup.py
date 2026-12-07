@@ -9,7 +9,7 @@ if "core.database" in __import__("sys").modules:
 
 _temp_dir = tempfile.TemporaryDirectory(prefix="sp-portable-tests-")
 os.environ["SP_SYSTEM_DATABASE_PATH"] = str(Path(_temp_dir.name) / "portable.sqlite3")
-os.environ["SEED_PUCP_DEFAULTS"] = "false"
+os.environ["SEED_DEMO_DEFAULTS"] = "false"
 os.environ["INITIAL_ADMIN_EMAIL"] = ""
 os.environ["INITIAL_ADMIN_PASSWORD"] = ""
 
@@ -25,7 +25,7 @@ class TestPortableMultiCompanySetup(unittest.TestCase):
         cls.client = cls.app.test_client()
 
     def test_01_first_run_setup_and_permanent_lock(self):
-        # No debe haber sitios de PUCP precargados
+        # No debe haber sitios precargados por defecto
         self.assertEqual(len(site_registry.list_sites(include_inactive=True)), 0)
 
         with self.client as c:

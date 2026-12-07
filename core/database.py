@@ -8,7 +8,7 @@ from config.settings import (
     INITIAL_ADMIN_EMAIL,
     INITIAL_ADMIN_NAME,
     INITIAL_ADMIN_PASSWORD,
-    SEED_PUCP_DEFAULTS,
+    SEED_DEMO_DEFAULTS,
 )
 
 class Database:
@@ -218,8 +218,8 @@ class Database:
             if "storage_quota_gb" not in columns_sites:
                 conn.execute("ALTER TABLE sites ADD COLUMN storage_quota_gb REAL DEFAULT 0")
 
-            if SEED_PUCP_DEFAULTS:
-                # Semilla de usuario inicial PUCP si no existe
+            if SEED_DEMO_DEFAULTS:
+                # Semilla de usuario inicial de ejemplo si no existe
                 cur = conn.execute("SELECT id FROM users WHERE email = ?", ("mnavarroi@calidadpucp.pe",))
                 if not cur.fetchone():
                     now_str = datetime.datetime.now().isoformat(timespec="seconds")

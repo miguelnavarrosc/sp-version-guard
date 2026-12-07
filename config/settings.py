@@ -43,8 +43,8 @@ DEBUG = os.environ.get("DEBUG", "False").lower() in ("1", "true")
 # Rutas de sincronización Delta periódica (sondeo reactivo cada 10 segundos)
 DELTA_SYNC_INTERVAL_SECONDS = int(os.environ.get("DELTA_SYNC_INTERVAL", 10))
 
-# Parametrización multi-empresa: si es false, no registra sitios ni usuarios de PUCP por defecto
-SEED_PUCP_DEFAULTS = os.environ.get("SEED_PUCP_DEFAULTS", "false").lower() in ("1", "true", "yes")
+# Parametrización multi-empresa: si es false, inicia con la base de datos vacía sin datos semilla
+SEED_DEMO_DEFAULTS = os.environ.get("SEED_DEMO_DEFAULTS", "false").lower() in ("1", "true", "yes")
 INITIAL_ADMIN_EMAIL = os.environ.get("INITIAL_ADMIN_EMAIL", "").strip()
 INITIAL_ADMIN_PASSWORD = os.environ.get("INITIAL_ADMIN_PASSWORD", "").strip()
 INITIAL_ADMIN_NAME = os.environ.get("INITIAL_ADMIN_NAME", "Superadministrador").strip()

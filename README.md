@@ -127,7 +127,7 @@ cd sp-version-guard
    .\install_dependencies.bat
    ```
    *(O en Linux/macOS: `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`)*.
-2. **Variables de entorno (opcional recomendado):** Copia `.env.example` como `.env` y asigna una `SP_SYSTEM_SECRET_KEY` aleatoria (deja `SEED_PUCP_DEFAULTS=false`).
+2. **Variables de entorno (opcional recomendado):** Copia `.env.example` como `.env` y asigna una `SP_SYSTEM_SECRET_KEY` aleatoria (deja `SEED_DEMO_DEFAULTS=false`).
 3. **Iniciar el servidor:**
    ```powershell
    .\start_production.bat
