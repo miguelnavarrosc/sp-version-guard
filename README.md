@@ -4,7 +4,7 @@ Sistema empresarial para **auditoría en tiempo real, simulación de ahorro y po
 
 Diseñado con arquitectura modular/hexagonal en Python (Flask + Waitress + SQLite), cifrado de credenciales en reposo (`Fernet AES-128-CBC + HMAC-SHA256`), sincronización incremental (**Delta Sync + SSE**) y un **Panel de Administración Global** multi-sitio con programación automática.
 
-> **Rol asumido:** **Practicante de Tecnología** — Diagnóstico de cuota crítica en Microsoft 365, diseño de arquitectura y desarrollo *end-to-end* de la plataforma en producción.
+> **Rol asumido:** **Analista de Sistemas y Automatización Cloud (Microsoft 365)** *(Practicante de Tecnología)* — Auditoría de almacenamiento en tenant M365, diagnóstico de causa raíz, diseño de arquitectura y desarrollo *end-to-end* de la plataforma automatizada en producción.
 
 ---
 
