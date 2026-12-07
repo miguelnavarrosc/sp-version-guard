@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 
@@ -7,7 +7,7 @@ color 0B
 
 echo.
 echo ============================================================================
-echo   PUCP - INSTITUTO PARA LA CALIDAD
+echo   SP VERSION GUARD - M365
 echo   SP_System: Servidor Local (Tu Laptop como Servidor)
 echo ============================================================================
 echo.
@@ -63,8 +63,8 @@ echo   - Desde ESTA LAPTOP:       http://127.0.0.1:5000/login
 echo   - Desde OTRO EQUIPO (Red): http://%LOCAL_IP%:5000/login
 echo.
 echo   CREDENCIALES DE ACCESO:
-echo   - Calidad - TI:            mnavarroi@calidadpucp.pe / admin123
-echo   - Marketing:               marketing@calidadpucp.pe / marketing123
+echo   - Corporativo - TI:            admin.ti@tuempresa.com / admin123
+echo   - Marketing:               marketing@tuempresa.com / marketing123
 echo.
 echo   --------------------------------------------------------------------------
 echo   NOTA PARA CONECTAR OTROS DISPOSITIVOS:

@@ -31,7 +31,7 @@ LOGIN_HTML_FALLBACK = """
 <body>
     <div class="card">
         <h2>SP_System Login</h2>
-        <p style="font-size:0.85rem; color:#94a3b8;">Sistema de Monitoreo y Delta Sync SharePoint PUCP</p>
+        <p style="font-size:0.85rem; color:#94a3b8;">Sistema de Monitoreo y Delta Sync SharePoint M365</p>
         {% if error %}<div class="error">{{ error }}</div>{% endif %}
         <form method="POST" action="/login">
             <label>Correo Electrónico:</label>

@@ -1,10 +1,10 @@
-# 🏛️ Especificación Técnica: Arquitectura Event-Driven (EDA) en SP_System
+﻿# 🏛️ Especificación Técnica: Arquitectura Event-Driven (EDA) en SP_System
 
 **Versión:** 1.0.0  
 **Fecha:** Septiembre 2026  
 **Autor:** Software Architect (EDA Specialist)  
 **Sistema:** SP_System — Monitor Reactivo de Almacenamiento SharePoint  
-**Sitio Piloto Canónico:** `https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI` (`Calidad - TI`)
+**Sitio Piloto Canónico:** `https://tuempresa.sharepoint.com/sites/Corporativo-TI` (`Corporativo - TI`)
 
 ---
 
@@ -70,7 +70,7 @@ Todos los eventos publicados en el sistema se encapsulan en un sobre estándar (
 {
   "id": "550e8400-e29b-41d4-a716-446655440000",
   "type": "FILE_DELETED",
-  "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+  "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
   "timestamp": "2026-09-02T22:45:00.123456Z",
   "data": { ... }
 }
@@ -83,10 +83,10 @@ Emitido cuando se detecta la eliminación de un archivo en SharePoint (liberando
 {
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "type": "FILE_DELETED",
-  "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+  "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
   "timestamp": "2026-09-02T22:45:00.123456Z",
   "data": {
-    "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+    "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
     "drive_id": "b!SzklupGXyEWURzeKfvsubWM4Ts4bVRBNlpt5ErGDlWDDPqH3FNn7QY4ZSiSEyVVp",
     "item_id": "01ABCD778899",
     "file_name": "Manual_Procesos_Calidad_2025.pdf",
@@ -105,17 +105,17 @@ Emitido cuando se crea o sube un nuevo archivo.
 {
   "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
   "type": "FILE_CREATED",
-  "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+  "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
   "timestamp": "2026-09-02T22:46:15.654321Z",
   "data": {
-    "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+    "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
     "drive_id": "b!SzklupGXyEWURzeKfvsubWM4Ts4bVRBNlpt5ErGDlWDDPqH3FNn7QY4ZSiSEyVVp",
     "item_id": "01ABCD990011",
     "file_name": "Politica_Seguridad_TI_v2.docx",
     "library": "Documentos",
     "active_bytes": 4521984,
     "parent_path": "/Documentos/Politicas",
-    "web_url": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI/Documentos/Politicas/Politica_Seguridad_TI_v2.docx",
+    "web_url": "https://tuempresa.sharepoint.com/sites/Corporativo-TI/Documentos/Politicas/Politica_Seguridad_TI_v2.docx",
     "last_modified": "2026-09-02T22:46:10Z"
   }
 }
@@ -128,10 +128,10 @@ Emitido cuando un archivo sufre modificaciones de tamaño o suma versiones de hi
 {
   "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
   "type": "FILE_UPDATED",
-  "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+  "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
   "timestamp": "2026-09-02T22:47:00.000000Z",
   "data": {
-    "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+    "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
     "drive_id": "b!SzklupGXyEWURzeKfvsubWM4Ts4bVRBNlpt5ErGDlWDDPqH3FNn7QY4ZSiSEyVVp",
     "item_id": "01ABCD990011",
     "file_name": "Politica_Seguridad_TI_v2.docx",
@@ -152,10 +152,10 @@ Emitido al concluir un ciclo delta o tras depuración masiva, entregando el resu
 {
   "id": "d4e5f6a7-b8c9-0123-def1-234567890123",
   "type": "STORAGE_RECALCULATED",
-  "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+  "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
   "timestamp": "2026-09-02T22:47:02.123456Z",
   "data": {
-    "site_key": "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+    "site_key": "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
     "total_active_bytes": 9788627873,
     "total_version_bytes": 2367963556,
     "total_used_bytes": 12156591429,
@@ -235,7 +235,7 @@ Cuando Microsoft Graph valida o renueva un webhook, realiza una petición con el
 
 ### 6.2. Reglas de Aislamiento Estricto (Multi-Tenancy)
 1. **Usuarios Operadores (`role == 'operator'`):**
-   - Su sesión tiene fijo `assigned_site_key` (ej. `https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI`).
+   - Su sesión tiene fijo `assigned_site_key` (ej. `https://tuempresa.sharepoint.com/sites/Corporativo-TI`).
    - Si intenta pasar un parámetro `?site=...` que no coincida exactamente con su sitio asignado, la API responde con **HTTP 403 Forbidden**.
    - En el despachador en memoria (`SSEManager.dispatch`), todo evento cuyo `site_key` no coincida con el `assigned_site_key` del cliente es **inmediatamente descartado**.
 2. **Usuarios Administradores (`role == 'admin'`):**
@@ -330,7 +330,7 @@ El módulo cuenta con una suite completa de pruebas unitarias y de integración 
 
 ## 10. Meta Arquitectónica: Estrategia "Un SQLite por Sitio"
 
-Para escenarios de aislamiento físico absoluto y expansión multi-portal institucional (ej. `Calidad - TI`, `Marketing`, etc.):
+Para escenarios de aislamiento físico absoluto y expansión multi-portal institucional (ej. `Corporativo - TI`, `Marketing`, etc.):
 
 ### 10.1. Principio de Aislamiento Físico
 * En lugar de almacenar todos los metadatos en un único archivo `data/sp_system.sqlite3`, el sistema permite mapear cada portal a su propia base de datos física:

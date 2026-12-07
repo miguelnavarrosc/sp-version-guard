@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 setlocal
 cd /d "%~dp0"
 
@@ -7,7 +7,7 @@ color 0B
 
 echo.
 echo ============================================================================
-echo   PUCP - INSTITUTO PARA LA CALIDAD
+echo   SP VERSION GUARD - M365
 echo   SP_System: Servidor de Produccion (Waitress WSGI Server)
 echo ============================================================================
 echo.
@@ -57,13 +57,13 @@ echo   - Hilos de atencion:      8 hilos concurrentes
 echo   - URL de acceso Intranet: http://192.168.227.108:5000/login
 echo   - URL de acceso Local:    http://127.0.0.1:5000/login
 echo.
-echo   - Credenciales Calidad - TI:
-echo     * Usuario:              mnavarroi@calidadpucp.pe
+echo   - Credenciales Corporativo - TI:
+echo     * Usuario:              admin.ti@tuempresa.com
 echo     * Contrasena:           admin123
 echo     * Dashboard:            http://192.168.227.108:5000/dashboard/calidad-ti
 echo.
 echo   - Credenciales Marketing:
-echo     * Usuario:              marketing@calidadpucp.pe
+echo     * Usuario:              marketing@tuempresa.com
 echo     * Contrasena:           marketing123
 echo     * Dashboard:            http://192.168.227.108:5000/dashboard/marketing
 echo.

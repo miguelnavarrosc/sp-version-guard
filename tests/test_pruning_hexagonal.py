@@ -1,4 +1,4 @@
-import unittest
+﻿import unittest
 from flask import session
 from run import create_app
 from core.database import db
@@ -16,8 +16,8 @@ class TestPruningHexagonal(unittest.TestCase):
         cls.app = create_app()
         cls.app.config["TESTING"] = True
         cls.client = cls.app.test_client()
-        cls.site_calidad_ti = "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI"
-        cls.site_marketing = "https://calidadpucp.sharepoint.com/sites/MarketingCalidad"
+        cls.site_calidad_ti = "https://tuempresa.sharepoint.com/sites/Corporativo-TI"
+        cls.site_marketing = "https://tuempresa.sharepoint.com/sites/Marketing"
 
     def test_mock_adapter_evaluates_plan_and_preserves_current_version(self):
         """Verifica que el MockVersionPrunerAdapter nunca elimine la versión actual y preserve las últimas N."""
@@ -36,7 +36,7 @@ class TestPruningHexagonal(unittest.TestCase):
             """, (self.site_calidad_ti,))
             sample = cursor.fetchone()
 
-        self.assertIsNotNone(sample, "Debe existir al menos un archivo con versiones en Calidad - TI")
+        self.assertIsNotNone(sample, "Debe existir al menos un archivo con versiones en Corporativo - TI")
 
         # Evaluar conservando las últimas 1 versiones
         plan = adapter.evaluate_file(
@@ -88,7 +88,7 @@ class TestPruningHexagonal(unittest.TestCase):
         """Verifica que la simulación procese concurrentemente y mantenga aislamiento estricto entre sitios."""
         service = PruningService(adapter=MockVersionPrunerAdapter())
 
-        # 1. Simulación en Calidad - TI con límite 10
+        # 1. Simulación en Corporativo - TI con límite 10
         summary_ti = service.run_pruning(site_key=self.site_calidad_ti, keep_last_n=10, is_simulation=True)
         self.assertEqual(summary_ti.site_key, self.site_calidad_ti)
         self.assertEqual(summary_ti.mode, "simulation")
@@ -112,7 +112,7 @@ class TestPruningHexagonal(unittest.TestCase):
         with self.client as c:
             with c.session_transaction() as sess:
                 sess["user_id"] = 1
-                sess["user_email"] = "mnavarroi@calidadpucp.pe"
+                sess["user_email"] = "admin.ti@tuempresa.com"
                 sess["user_role"] = "admin"
                 sess["assigned_site_key"] = self.site_calidad_ti
 
@@ -138,11 +138,11 @@ class TestPruningHexagonal(unittest.TestCase):
             self.assertEqual(status_data["job"]["status"], "completed")
 
     def test_operator_cannot_prune_other_site(self):
-        """Verifica que un operador asignado a Calidad - TI no pueda solicitar poda en Marketing."""
+        """Verifica que un operador asignado a Corporativo - TI no pueda solicitar poda en Marketing."""
         with self.client as c:
             with c.session_transaction() as sess:
                 sess["user_id"] = 999
-                sess["user_email"] = "test_op@calidadpucp.pe"
+                sess["user_email"] = "test_op@tuempresa.com"
                 sess["user_role"] = "operator"
                 sess["assigned_site_key"] = self.site_calidad_ti
 
@@ -154,15 +154,15 @@ class TestPruningHexagonal(unittest.TestCase):
             self.assertEqual(resp.status_code, 403)
 
     def test_dashboard_ui_renders_pruning_panel_for_both_sites(self):
-        """Verifica que tanto Calidad - TI como Marketing rendericen el panel y modal de poda modularmente."""
+        """Verifica que tanto Corporativo - TI como Marketing rendericen el panel y modal de poda modularmente."""
         with self.client as c:
             with c.session_transaction() as sess:
                 sess["user_id"] = 1
-                sess["user_email"] = "mnavarroi@calidadpucp.pe"
+                sess["user_email"] = "admin.ti@tuempresa.com"
                 sess["user_role"] = "admin"
                 sess["assigned_site_key"] = self.site_calidad_ti
 
-            # 1. Vista Calidad - TI
+            # 1. Vista Corporativo - TI
             resp_ti = c.get("/dashboard/calidad-ti")
             self.assertEqual(resp_ti.status_code, 200)
             html_ti = resp_ti.get_data(as_text=True)
@@ -176,7 +176,7 @@ class TestPruningHexagonal(unittest.TestCase):
             # 2. Vista Marketing con usuario asignado a Marketing
             with c.session_transaction() as sess:
                 sess["user_id"] = 1000
-                sess["user_email"] = "marketing@calidadpucp.pe"
+                sess["user_email"] = "marketing@tuempresa.com"
                 sess["user_role"] = "operator"
                 sess["assigned_site_key"] = self.site_marketing
 
@@ -195,7 +195,7 @@ class TestPruningHexagonal(unittest.TestCase):
         with self.client as c:
             with c.session_transaction() as sess:
                 sess["user_id"] = 1
-                sess["user_email"] = "mnavarroi@calidadpucp.pe"
+                sess["user_email"] = "admin.ti@tuempresa.com"
                 sess["user_role"] = "admin"
                 sess["assigned_site_key"] = self.site_calidad_ti
 

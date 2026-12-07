@@ -1,4 +1,4 @@
-import time
+﻿import time
 import unittest
 from run import create_app
 from modules.pruning.adapters.mock_adapter import MockVersionPrunerAdapter
@@ -13,7 +13,7 @@ class TestPruningAsyncLive(unittest.TestCase):
         cls.app = create_app()
         cls.app.config["TESTING"] = True
         cls.client = cls.app.test_client()
-        cls.site_calidad_ti = "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI"
+        cls.site_calidad_ti = "https://tuempresa.sharepoint.com/sites/Corporativo-TI"
 
     def test_async_job_initialization_and_live_polling(self):
         """Verifica que start_pruning_job inicialice métricas y permita polling de progreso."""
@@ -54,7 +54,7 @@ class TestPruningAsyncLive(unittest.TestCase):
         with self.client as c:
             with c.session_transaction() as sess:
                 sess["user_id"] = 1
-                sess["user_email"] = "mnavarroi@calidadpucp.pe"
+                sess["user_email"] = "admin.ti@tuempresa.com"
                 sess["user_role"] = "admin"
                 sess["assigned_site_key"] = self.site_calidad_ti
 

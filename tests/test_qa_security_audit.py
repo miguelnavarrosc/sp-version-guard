@@ -1,11 +1,11 @@
-"""
+﻿"""
 =============================================================================
 SP_System - QA Automation & Pentesting Audit Test Suite
-Pontificia Universidad Católica del Perú (PUCP) - Calidad - TI
+SP Version Guard - M365 SharePoint Optimizer
 =============================================================================
 Auditoría y Certificación de Seguridad, Aislamiento y Reactividad:
 1. Auditoría de Aislamiento Multi-Sitio (RBAC):
-   - mnavarroi@calidadpucp.pe restringido a Calidad - TI.
+   - admin.ti@tuempresa.com restringido a Corporativo - TI.
    - HTTP 403 Forbidden al intentar acceder a rutas o SSE de otro sitio (MarketingCalidad).
 2. Auditoría de Seguridad Web y Pentesting:
    - Protección contra contraseñas erróneas (HTTP 401).
@@ -50,11 +50,11 @@ class TestQASecurityAudit(unittest.TestCase):
 
         # Sitios de prueba
         cls.site_calidad = CalidadTISite().site_key
-        cls.site_marketing = "https://calidadpucp.sharepoint.com/sites/MarketingCalidad"
-        cls.site_foreign = "https://calidadpucp.sharepoint.com/sites/OtroSitio-Test"
+        cls.site_marketing = "https://tuempresa.sharepoint.com/sites/Marketing"
+        cls.site_foreign = "https://tuempresa.sharepoint.com/sites/OtroSitio-Test"
 
         # Credenciales institucionales oficiales
-        cls.user_email = "mnavarroi@calidadpucp.pe"
+        cls.user_email = "admin.ti@tuempresa.com"
         cls.user_password = "admin123"
 
         # Asegurar consumidores del EventBus registrados
@@ -72,7 +72,7 @@ class TestQASecurityAudit(unittest.TestCase):
             conn.commit()
 
     def _login_as_calidad_user(self):
-        """Autentica al usuario de Calidad - TI y valida sesión exitosa."""
+        """Autentica al usuario de Corporativo - TI y valida sesión exitosa."""
         resp = self.client.post(
             "/login",
             json={"email": self.user_email, "password": self.user_password},
@@ -89,7 +89,7 @@ class TestQASecurityAudit(unittest.TestCase):
 
     def test_01_rbac_foreign_site_route_access_forbidden(self):
         """
-        Verifica que el usuario de Calidad - TI (mnavarroi@calidadpucp.pe) reciba
+        Verifica que el usuario de Corporativo - TI (admin.ti@tuempresa.com) reciba
         HTTP 403 Forbidden al intentar acceder a rutas de datos de otro sitio (MarketingCalidad).
         """
         self._login_as_calidad_user()
@@ -125,7 +125,7 @@ class TestQASecurityAudit(unittest.TestCase):
 
     def test_02_rbac_foreign_sse_stream_subscription_forbidden(self):
         """
-        Verifica que el usuario de Calidad - TI reciba HTTP 403 Forbidden al
+        Verifica que el usuario de Corporativo - TI reciba HTTP 403 Forbidden al
         intentar suscribirse a canales reactivos SSE de otro sitio.
         """
         self._login_as_calidad_user()
@@ -162,7 +162,7 @@ class TestQASecurityAudit(unittest.TestCase):
 
     def test_04_rbac_sse_event_delivery_strict_isolation(self):
         """
-        Verifica que un cliente SSE de Calidad - TI NUNCA reciba en su cola eventos
+        Verifica que un cliente SSE de Corporativo - TI NUNCA reciba en su cola eventos
         generados para otros sitios (MarketingCalidad / OtroSitio).
         """
         user_calidad = {
@@ -200,7 +200,7 @@ class TestQASecurityAudit(unittest.TestCase):
 
     def test_05_rbac_own_site_access_permitted(self):
         """
-        Verifica que el usuario de Calidad - TI acceda exitosamente (HTTP 200)
+        Verifica que el usuario de Corporativo - TI acceda exitosamente (HTTP 200)
         a los recursos y datos de su propio sitio asignado.
         """
         self._login_as_calidad_user()
@@ -210,7 +210,7 @@ class TestQASecurityAudit(unittest.TestCase):
         self.assertEqual(resp_data.status_code, 200)
         json_data = resp_data.get_json()
         self.assertTrue(json_data["success"])
-        self.assertEqual(json_data["data"]["site"]["name"], "Calidad - TI")
+        self.assertEqual(json_data["data"]["site"]["name"], "Corporativo - TI")
 
         # Detalle de sitio propio por slug
         resp_slug = self.client.get("/sites/calidad-ti")
@@ -509,7 +509,7 @@ class TestQASecurityAudit(unittest.TestCase):
         """
         Verifica que el cliente de Microsoft Graph (GraphClient) bloquee de forma
         categórica e innegociable cualquier método mutativo (POST, DELETE, PUT, PATCH).
-        Garantía institucional PUCP: Cero riesgo de alteración en Microsoft 365.
+        Garantía de seguridad: Cero riesgo de alteración en Microsoft 365.
         """
         target_urls = [
             "https://graph.microsoft.com/v1.0/sites/root",

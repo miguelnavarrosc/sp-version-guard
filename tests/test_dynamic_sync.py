@@ -1,4 +1,4 @@
-"""Isolated regression tests. No production DB or network is used.
+﻿"""Isolated regression tests. No production DB or network is used.
 
 Run: .venv/Scripts/python.exe -B -m unittest discover -s tests -p test_dynamic_sync.py -v
 """
@@ -329,7 +329,7 @@ class DynamicSyncTests(unittest.TestCase):
         anonymous = self.app.test_client()
         self.assertEqual(anonymous.get("/api/site/data").status_code, 401)
         self.assertNotIn(b"admin123", anonymous.get("/login").data)
-        result = anonymous.post("/login?next=https://evil.example", json={"email":"mnavarroi@calidadpucp.pe", "password":"admin123"})
+        result = anonymous.post("/login?next=https://evil.example", json={"email":"admin.ti@tuempresa.com", "password":"admin123"})
         self.assertEqual(result.status_code, 200)
         self.assertEqual(result.get_json()["redirect"], "/")
         self.assertIn("HttpOnly", result.headers.get("Set-Cookie", ""))

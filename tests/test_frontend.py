@@ -1,4 +1,4 @@
-import unittest
+﻿import unittest
 import json
 from app import create_app
 from core.database import db
@@ -8,7 +8,7 @@ class TestFrontendInterface(unittest.TestCase):
     def setUpClass(cls):
         cls.app = create_app()
         cls.client = cls.app.test_client()
-        cls.user_email = "mnavarroi@calidadpucp.pe"
+        cls.user_email = "admin.ti@tuempresa.com"
         cls.user_password = "admin123"
 
     def test_01_static_assets_availability(self):
@@ -87,7 +87,7 @@ class TestFrontendInterface(unittest.TestCase):
         self.assertIn("versionMapModal", html)
 
     def test_05_site_data_api_exact_metrics(self):
-        """Verifica que /api/site/data devuelva los números exactos esperados para Calidad - TI."""
+        """Verifica que /api/site/data devuelva los números exactos esperados para Corporativo - TI."""
         self.client.post("/login", json={"email": self.user_email, "password": self.user_password})
         res = self.client.get("/api/site/data?page=1&page_size=6")
         self.assertEqual(res.status_code, 200)

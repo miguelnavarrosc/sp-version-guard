@@ -1,4 +1,4 @@
-import unittest
+﻿import unittest
 from run import create_app
 from modules.sites.definitions.marketing import MarketingSite
 from modules.sites.definitions.calidad_ti import CalidadTISite
@@ -16,9 +16,9 @@ class TestMarketingPortalRBAC(unittest.TestCase):
         cls.calidad_site = CalidadTISite()
 
     def test_01_marketing_user_login(self):
-        """Verifica que marketing@calidadpucp.pe inicie sesión con éxito."""
+        """Verifica que marketing@tuempresa.com inicie sesión con éxito."""
         res = self.client.post("/login", json={
-            "email": "marketing@calidadpucp.pe",
+            "email": "marketing@tuempresa.com",
             "password": "marketing123"
         })
         self.assertEqual(res.status_code, 200)
@@ -30,7 +30,7 @@ class TestMarketingPortalRBAC(unittest.TestCase):
     def test_02_marketing_dashboard_view(self):
         """Verifica que el dashboard renderice el sitio de Marketing Calidad."""
         self.client.post("/login", json={
-            "email": "marketing@calidadpucp.pe",
+            "email": "marketing@tuempresa.com",
             "password": "marketing123"
         })
         # La raíz redirige al dashboard de marketing
@@ -48,7 +48,7 @@ class TestMarketingPortalRBAC(unittest.TestCase):
     def test_03_marketing_site_data_api(self):
         """Verifica que /api/site/data devuelva los metadatos del sitio de Marketing."""
         self.client.post("/login", json={
-            "email": "marketing@calidadpucp.pe",
+            "email": "marketing@tuempresa.com",
             "password": "marketing123"
         })
         res = self.client.get("/api/site/data")
@@ -60,7 +60,7 @@ class TestMarketingPortalRBAC(unittest.TestCase):
     def test_04_marketing_cannot_access_calidad_ti(self):
         """Verifica que el operador de Marketing reciba HTTP 403 al solicitar datos o dashboard de Calidad TI."""
         self.client.post("/login", json={
-            "email": "marketing@calidadpucp.pe",
+            "email": "marketing@tuempresa.com",
             "password": "marketing123"
         })
         # API 403
@@ -73,7 +73,7 @@ class TestMarketingPortalRBAC(unittest.TestCase):
     def test_05_calidad_cannot_access_marketing(self):
         """Verifica que el operador de Calidad reciba HTTP 403 al solicitar datos o dashboard de Marketing."""
         self.client.post("/login", json={
-            "email": "mnavarroi@calidadpucp.pe",
+            "email": "admin.ti@tuempresa.com",
             "password": "admin123"
         })
         # API 403
@@ -86,7 +86,7 @@ class TestMarketingPortalRBAC(unittest.TestCase):
     def test_06_marketing_sse_stream_isolation(self):
         """Verifica que un operador de Marketing sea rechazado con 403 al escuchar SSE de otro sitio."""
         self.client.post("/login", json={
-            "email": "marketing@calidadpucp.pe",
+            "email": "marketing@tuempresa.com",
             "password": "marketing123"
         })
         res = self.client.get(f"/api/events/stream?site={self.calidad_site.site_key}")

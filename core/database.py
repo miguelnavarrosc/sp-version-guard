@@ -1,4 +1,4 @@
-import sqlite3
+﻿import sqlite3
 import datetime
 from contextlib import contextmanager
 from pathlib import Path
@@ -220,7 +220,7 @@ class Database:
 
             if SEED_DEMO_DEFAULTS:
                 # Semilla de usuario inicial de ejemplo si no existe
-                cur = conn.execute("SELECT id FROM users WHERE email = ?", ("mnavarroi@calidadpucp.pe",))
+                cur = conn.execute("SELECT id FROM users WHERE email = ?", ("admin.ti@tuempresa.com",))
                 if not cur.fetchone():
                     now_str = datetime.datetime.now().isoformat(timespec="seconds")
                     pw_hash = generate_password_hash("admin123")
@@ -228,17 +228,17 @@ class Database:
                     INSERT INTO users (email, password_hash, full_name, role, assigned_site_key, is_active, created_at)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
                     """, (
-                        "mnavarroi@calidadpucp.pe",
+                        "admin.ti@tuempresa.com",
                         pw_hash,
-                        "Administrador Calidad - TI",
+                        "Administrador Corporativo - TI",
                         "admin",
-                        "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+                        "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
                         1,
                         now_str
                     ))
 
-                # Semilla de superadministrador institucional PUCP
-                cur_sa = conn.execute("SELECT id FROM users WHERE email = ?", ("admin.ic1@calidadpucp.pe",))
+                # Semilla de superadministrador de ejemplo
+                cur_sa = conn.execute("SELECT id FROM users WHERE email = ?", ("superadmin@tuempresa.com",))
                 if not cur_sa.fetchone():
                     now_str = datetime.datetime.now().isoformat(timespec="seconds")
                     sa_hash = generate_password_hash("Calidad2026#")
@@ -246,11 +246,11 @@ class Database:
                     INSERT INTO users (email, password_hash, full_name, role, assigned_site_key, is_active, created_at)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
                     """, (
-                        "admin.ic1@calidadpucp.pe",
+                        "superadmin@tuempresa.com",
                         sa_hash,
                         "Superadministrador Calidad",
                         "superadmin",
-                        "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI",
+                        "https://tuempresa.sharepoint.com/sites/Corporativo-TI",
                         1,
                         now_str
                     ))

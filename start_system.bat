@@ -1,15 +1,15 @@
-@echo off
+﻿@echo off
 setlocal
 
 :: 1. Posicionarse en el directorio del script
 cd /d "%~dp0"
 
-title SP_System - Monitor de Almacenamiento SharePoint (Calidad - TI)
+title SP_System - Monitor de Almacenamiento SharePoint (Corporativo - TI)
 color 0A
 
 echo.
 echo ============================================================================
-echo   PUCP - INSTITUTO PARA LA CALIDAD
+echo   SP VERSION GUARD - M365
 echo   SP_System: Monitor Reactivo de Almacenamiento SharePoint (EDA)
 echo ============================================================================
 echo.
@@ -41,13 +41,13 @@ echo ---------------------------------------------------------------------------
 echo   INFORMACION DE ACCESO AL SISTEMA:
 echo   - URL de Acceso:          http://127.0.0.1:5000/login
 echo.
-echo   - Credenciales Calidad - TI:
-echo     * Usuario:              mnavarroi@calidadpucp.pe
+echo   - Credenciales Corporativo - TI:
+echo     * Usuario:              admin.ti@tuempresa.com
 echo     * Contrasena:           admin123
 echo     * Dashboard destino:    http://127.0.0.1:5000/dashboard/calidad-ti
 echo.
 echo   - Credenciales Marketing:
-echo     * Usuario:              marketing@calidadpucp.pe
+echo     * Usuario:              marketing@tuempresa.com
 echo     * Contrasena:           marketing123
 echo     * Dashboard destino:    http://127.0.0.1:5000/dashboard/marketing
 echo.

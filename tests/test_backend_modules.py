@@ -1,4 +1,4 @@
-import json
+﻿import json
 import unittest
 from run import create_app
 from modules.sites.definitions.calidad_ti import CalidadTISite
@@ -26,29 +26,29 @@ class TestBackendModules(unittest.TestCase):
         self.assertIn("/login", resp.headers["Location"])
 
     def test_03_login_and_me(self):
-        """Verifica inicio de sesión con mnavarroi@calidadpucp.pe y consulta a /me."""
+        """Verifica inicio de sesión con admin.ti@tuempresa.com y consulta a /me."""
         # Intento con password incorrecto
-        resp_bad = self.client.post("/login", json={"email": "mnavarroi@calidadpucp.pe", "password": "wrong"}, content_type="application/json")
+        resp_bad = self.client.post("/login", json={"email": "admin.ti@tuempresa.com", "password": "wrong"}, content_type="application/json")
         self.assertEqual(resp_bad.status_code, 401)
 
         # Login correcto
-        resp = self.client.post("/login", json={"email": "mnavarroi@calidadpucp.pe", "password": "admin123"}, content_type="application/json")
+        resp = self.client.post("/login", json={"email": "admin.ti@tuempresa.com", "password": "admin123"}, content_type="application/json")
         self.assertEqual(resp.status_code, 200)
         data = resp.get_json()
         self.assertTrue(data["success"])
-        self.assertEqual(data["user"]["email"], "mnavarroi@calidadpucp.pe")
+        self.assertEqual(data["user"]["email"], "admin.ti@tuempresa.com")
 
         # Consultar /me
         resp_me = self.client.get("/me")
         self.assertEqual(resp_me.status_code, 200)
         me_data = resp_me.get_json()
-        self.assertEqual(me_data["user"]["email"], "mnavarroi@calidadpucp.pe")
+        self.assertEqual(me_data["user"]["email"], "admin.ti@tuempresa.com")
         self.assertEqual(me_data["user"]["role"], "admin")
 
     def test_04_site_endpoints(self):
-        """Verifica consulta de sitios y métricas de Calidad - TI."""
+        """Verifica consulta de sitios y métricas de Corporativo - TI."""
         # Login
-        self.client.post("/login", json={"email": "mnavarroi@calidadpucp.pe", "password": "admin123"}, content_type="application/json")
+        self.client.post("/login", json={"email": "admin.ti@tuempresa.com", "password": "admin123"}, content_type="application/json")
 
         # Listar sitios
         resp = self.client.get("/sites/list")
@@ -60,7 +60,7 @@ class TestBackendModules(unittest.TestCase):
         resp_calidad = self.client.get("/sites/calidad-ti")
         self.assertEqual(resp_calidad.status_code, 200)
         calidad_data = resp_calidad.get_json()
-        self.assertEqual(calidad_data["site"]["name"], "Calidad - TI")
+        self.assertEqual(calidad_data["site"]["name"], "Corporativo - TI")
         self.assertGreaterEqual(calidad_data["storage"]["counts"]["total_files"], 16977)
         self.assertGreaterEqual(calidad_data["storage"]["counts"]["total_versions"], 15000)
 
@@ -83,7 +83,7 @@ class TestBackendModules(unittest.TestCase):
 
     def test_05_events_log(self):
         """Verifica consulta de event_log."""
-        self.client.post("/login", json={"email": "mnavarroi@calidadpucp.pe", "password": "admin123"}, content_type="application/json")
+        self.client.post("/login", json={"email": "admin.ti@tuempresa.com", "password": "admin123"}, content_type="application/json")
         resp = self.client.get(f"/events/log?site={self.site_key}")
         self.assertEqual(resp.status_code, 200)
         log_data = resp.get_json()

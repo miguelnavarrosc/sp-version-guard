@@ -1,4 +1,4 @@
-import os
+﻿import os
 import json
 import time
 import unittest
@@ -14,15 +14,15 @@ from modules.events.routes import events_bp
 class TestEventDrivenArchitecture(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.site_calidad = "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI"
-        cls.site_other = "https://calidadpucp.sharepoint.com/sites/OtroSitio-Test"
+        cls.site_calidad = "https://tuempresa.sharepoint.com/sites/Corporativo-TI"
+        cls.site_other = "https://tuempresa.sharepoint.com/sites/OtroSitio-Test"
 
         # Configurar app Flask para pruebas de rutas
         cls.app = Flask(__name__)
         cls.app.secret_key = "test-secret-key-eda"
         cls.app.register_blueprint(events_bp)
         cls.client = cls.app.test_client()
-        os.environ["SP_SYSTEM_WEBHOOK_CLIENT_STATE"] = "pucp-eda-secret-state"
+        os.environ["SP_SYSTEM_WEBHOOK_CLIENT_STATE"] = "corp-eda-secret-state"
 
     def test_01_event_bus_and_persistence(self):
         """Verifica publicación de eventos tipados y persistencia en SQLite event_log."""
@@ -62,10 +62,10 @@ class TestEventDrivenArchitecture(unittest.TestCase):
             self.assertEqual(row["bytes_affected"], 52428800)
 
     def test_02_sse_strict_site_isolation(self):
-        """Valida que un operador de Calidad - TI JAMÁS reciba eventos de OtroSitio."""
+        """Valida que un operador de Corporativo - TI JAMÁS reciba eventos de OtroSitio."""
         operator_user = {
             "id": 2,
-            "email": "operador@calidadpucp.pe",
+            "email": "operador@tuempresa.com",
             "role": "operator",
             "assigned_site_key": self.site_calidad
         }
@@ -130,7 +130,7 @@ class TestEventDrivenArchitecture(unittest.TestCase):
             "value": [
                 {
                     "subscriptionId": "sub-uuid-1234",
-                    "clientState": "pucp-eda-secret-state",
+                    "clientState": "corp-eda-secret-state",
                     "changeType": "updated",
                     "resource": "drives('b!SzklupGXyEWURzeKfvsubWM4Ts4bVRBNlpt5ErGDlWDDPqH3FNn7QY4ZSiSEyVVp')/root",
                     "tenantId": "4590753b-7c3e-4120-b4af-d4ddc656b811",
@@ -163,13 +163,13 @@ class TestEventDrivenArchitecture(unittest.TestCase):
         with self.client.session_transaction() as sess:
             sess["user_id"] = 1  # Usuario admin en la base de datos de prueba
 
-        # El usuario 1 es admin en la BD (mnavarroi@calidadpucp.pe), probemos con operador
+        # El usuario 1 es admin en la BD (admin.ti@tuempresa.com), probemos con operador
         # Creamos un usuario operador en la base de datos para probar aislamiento estricto
         from werkzeug.security import generate_password_hash
         with db.get_connection() as conn:
             conn.execute("""
                 INSERT OR REPLACE INTO users (id, email, password_hash, full_name, role, assigned_site_key, is_active, created_at)
-                VALUES (999, 'test_op@calidadpucp.pe', ?, 'Test Op', 'operator', ?, 1, '2026-09-02T00:00:00')
+                VALUES (999, 'test_op@tuempresa.com', ?, 'Test Op', 'operator', ?, 1, '2026-09-02T00:00:00')
             """, (generate_password_hash("operator123"), self.site_calidad))
             conn.commit()
 

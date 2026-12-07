@@ -6,7 +6,7 @@ class MarketingSite(BaseSiteModule):
 
     @property
     def site_key(self) -> str:
-        return "https://calidadpucp.sharepoint.com/sites/MarketingCalidad"
+        return "https://tuempresa.sharepoint.com/sites/Marketing"
 
     @property
     def name(self) -> str:
@@ -14,11 +14,11 @@ class MarketingSite(BaseSiteModule):
 
     @property
     def url(self) -> str:
-        return "https://calidadpucp.sharepoint.com/sites/MarketingCalidad"
+        return "https://tuempresa.sharepoint.com/sites/Marketing"
 
     @property
     def site_id(self) -> str:
-        return "calidadpucp.sharepoint.com,a546cc12-2f7c-4737-a31f-54e2ada29490,57b8d9a5-4cd0-4253-8208-4a0a9639443f"
+        return "tuempresa.sharepoint.com,00000000-0000-0000-0000-000000000003,00000000-0000-0000-0000-000000000004"
 
     @property
     def storage_quota_gb(self) -> float:

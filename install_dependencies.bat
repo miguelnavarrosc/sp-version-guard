@@ -1,9 +1,9 @@
-@echo off
+﻿@echo off
 setlocal enabledelayedexpansion
 
 :: ============================================================================
 :: SP_System - Instalador de Dependencias y Entorno Virtual
-:: Pontificia Universidad Católica del Perú (PUCP) - Calidad - TI
+:: SP Version Guard - M365 SharePoint Optimizer
 :: ============================================================================
 
 title SP_System - Instalador de Dependencias
@@ -12,7 +12,7 @@ color 0B
 echo.
 echo ============================================================================
 echo   SP_System: Instalador de Entorno Virtual y Dependencias
-echo   Pontificia Universidad Catolica del Peru (PUCP) - Calidad - TI
+echo   SP Version Guard - M365 SharePoint Optimizer
 echo ============================================================================
 echo.
 

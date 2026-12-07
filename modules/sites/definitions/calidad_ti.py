@@ -1,23 +1,23 @@
-from modules.sites.base_site import BaseSiteModule
+﻿from modules.sites.base_site import BaseSiteModule
 
 class CalidadTISite(BaseSiteModule):
-    """Definición modular del sitio oficial SharePoint Calidad - TI."""
+    """Definición modular del sitio oficial SharePoint Corporativo - TI."""
 
     @property
     def site_key(self) -> str:
-        return "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI"
+        return "https://tuempresa.sharepoint.com/sites/Corporativo-TI"
 
     @property
     def name(self) -> str:
-        return "Calidad - TI"
+        return "Corporativo - TI"
 
     @property
     def url(self) -> str:
-        return "https://calidadpucp.sharepoint.com/sites/InstitutoparalaCalidad-TI"
+        return "https://tuempresa.sharepoint.com/sites/Corporativo-TI"
 
     @property
     def site_id(self) -> str:
-        return "calidadpucp.sharepoint.com,ba25394b-9791-45c8-9447-378a7efb2e6d,ce4e3863-551b-4d10-969b-7912b1839560"
+        return "tuempresa.sharepoint.com,00000000-0000-0000-0000-000000000001,00000000-0000-0000-0000-000000000002"
 
     @property
     def storage_quota_gb(self) -> float:

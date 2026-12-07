@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    SP_System - Login CSS
    Centered institutional login matching SysAlm dark theme
    ========================================================================== */
@@ -272,18 +272,18 @@
 }
 
 /* ==========================================================================
-   PUCP Institutional Theme for Login (Skill-ColoresFront.md)
+   Corporate Light Theme for Login
    ========================================================================== */
 
-[data-theme="pucp"] .login-page {
+[data-theme="corporate"] .login-page {
     background: #e6eaf2;
 }
 
-[data-theme="pucp"] .login-page::before {
+[data-theme="corporate"] .login-page::before {
     display: none;
 }
 
-[data-theme="pucp"] .login-card {
+[data-theme="corporate"] .login-card {
     background: #ffffff;
     border: 1px solid #d4dce9;
     border-radius: 18px;
@@ -291,94 +291,94 @@
     padding: 44px 40px 40px;
 }
 
-[data-theme="pucp"] .login-logo {
+[data-theme="corporate"] .login-logo {
     background: #0c2d5c;
     color: #ffffff;
     box-shadow: 0 8px 20px rgba(12, 45, 92, 0.25);
 }
 
-[data-theme="pucp"] .login-header h2 {
+[data-theme="corporate"] .login-header h2 {
     color: #0c2d5c;
 }
 
-[data-theme="pucp"] .login-header h2 span.tag-m365 {
+[data-theme="corporate"] .login-header h2 span.tag-m365 {
     background: #eef3fb;
     color: #0c2d5c;
     border: 1px solid #b8cee8;
 }
 
-[data-theme="pucp"] .login-header p {
+[data-theme="corporate"] .login-header p {
     color: #5a6b80;
 }
 
-[data-theme="pucp"] .login-badge {
+[data-theme="corporate"] .login-badge {
     background: #eef3fb;
     border: 1px solid #b8cee8;
     color: #0c2d5c;
 }
 
-[data-theme="pucp"] .form-group label {
+[data-theme="corporate"] .form-group label {
     color: #2d3a4a;
 }
 
-[data-theme="pucp"] .input-icon {
+[data-theme="corporate"] .input-icon {
     color: #9aafc6;
 }
 
-[data-theme="pucp"] .input-wrap input {
+[data-theme="corporate"] .input-wrap input {
     background: #f8fafc;
     border: 1.5px solid #d4dce9;
     border-radius: 10px;
     color: #2d3a4a;
 }
 
-[data-theme="pucp"] .input-wrap input:focus {
+[data-theme="corporate"] .input-wrap input:focus {
     border-color: #0c2d5c;
     background: #ffffff;
     box-shadow: 0 0 0 3px rgba(12, 45, 92, 0.09);
 }
 
-[data-theme="pucp"] .input-wrap input:focus + .input-icon,
-[data-theme="pucp"] .input-wrap input:focus ~ .input-icon {
+[data-theme="corporate"] .input-wrap input:focus + .input-icon,
+[data-theme="corporate"] .input-wrap input:focus ~ .input-icon {
     color: #0c2d5c;
 }
 
-[data-theme="pucp"] .input-wrap input::placeholder {
+[data-theme="corporate"] .input-wrap input::placeholder {
     color: #aab8cb;
 }
 
-[data-theme="pucp"] .alert-error {
+[data-theme="corporate"] .alert-error {
     background: #fef0f0;
     border: 1px solid #f0a8a8;
     color: #b01c1c;
 }
 
-[data-theme="pucp"] .btn-submit {
+[data-theme="corporate"] .btn-submit {
     background: #0c2d5c;
     border-radius: 10px;
     box-shadow: 0 4px 14px rgba(12, 45, 92, 0.25);
 }
 
-[data-theme="pucp"] .btn-submit:hover:not(:disabled) {
+[data-theme="corporate"] .btn-submit:hover:not(:disabled) {
     background: #163d73;
     box-shadow: 0 6px 18px rgba(12, 45, 92, 0.35);
 }
 
-[data-theme="pucp"] .login-footer {
+[data-theme="corporate"] .login-footer {
     border-top: 1px solid #d4dce9;
 }
 
-[data-theme="pucp"] .login-footer p.institution {
+[data-theme="corporate"] .login-footer p.institution {
     color: #5a6b80;
 }
 
-[data-theme="pucp"] .login-hint {
+[data-theme="corporate"] .login-hint {
     background: #f8fafc;
     border: 1px dashed #d4dce9;
     color: #5a6b80;
 }
 
-[data-theme="pucp"] .login-hint code {
+[data-theme="corporate"] .login-hint code {
     color: #0c2d5c;
     background: #eef3fb;
     border: 1px solid #b8cee8;

@@ -252,19 +252,19 @@ class GraphClient:
         return all_sites
 
     def post(self, *args, **kwargs):
-        """Bloqueo explícito de seguridad institucional PUCP."""
+        """Bloqueo explícito de seguridad en modo solo lectura."""
         raise PermissionDeniedError("OPERACIÓN BLOQUEADA: SP_System opera exclusivamente en modo lectura institucional.")
 
     def delete(self, *args, **kwargs):
-        """Bloqueo explícito de seguridad institucional PUCP."""
+        """Bloqueo explícito de seguridad en modo solo lectura."""
         raise PermissionDeniedError("OPERACIÓN BLOQUEADA: SP_System opera exclusivamente en modo lectura institucional.")
 
     def patch(self, *args, **kwargs):
-        """Bloqueo explícito de seguridad institucional PUCP."""
+        """Bloqueo explícito de seguridad en modo solo lectura."""
         raise PermissionDeniedError("OPERACIÓN BLOQUEADA: SP_System opera exclusivamente en modo lectura institucional.")
 
     def put(self, *args, **kwargs):
-        """Bloqueo explícito de seguridad institucional PUCP."""
+        """Bloqueo explícito de seguridad en modo solo lectura."""
         raise PermissionDeniedError("OPERACIÓN BLOQUEADA: SP_System opera exclusivamente en modo lectura institucional.")
 
 graph_client = GraphClient()

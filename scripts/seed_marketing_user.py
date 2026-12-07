@@ -3,11 +3,11 @@ from werkzeug.security import generate_password_hash
 from core.database import db
 
 def seed_marketing_user():
-    email = "marketing@calidadpucp.pe"
+    email = "marketing@tuempresa.com"
     password = "marketing123"
     full_name = "Operador Marketing"
     role = "operator"
-    assigned_site_key = "https://calidadpucp.sharepoint.com/sites/MarketingCalidad"
+    assigned_site_key = "https://tuempresa.sharepoint.com/sites/Marketing"
     pwd_hash = generate_password_hash(password)
     now = datetime.now(timezone.utc).isoformat()
 

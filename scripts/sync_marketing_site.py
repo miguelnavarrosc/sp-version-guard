@@ -6,7 +6,7 @@ from modules.sites.registry import site_registry
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 
 def sync_marketing():
-    marketing_key = "https://calidadpucp.sharepoint.com/sites/MarketingCalidad"
+    marketing_key = "https://tuempresa.sharepoint.com/sites/Marketing"
     site = site_registry.get(marketing_key)
     if not site:
         print(f"Error: Sitio {marketing_key} no encontrado en el registro.")

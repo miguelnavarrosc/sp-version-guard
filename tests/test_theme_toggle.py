@@ -1,7 +1,7 @@
-"""
-Test Suite for Dual Theme Support (Dark vs PUCP Institucional).
+﻿"""
+Test Suite for Dual Theme Support (Dark vs Corporate Light).
 Verifica la presencia del interruptor de tema, script anti-FOUC,
-tokens CSS institucionales PUCP y preservación 100% funcional.
+tokens CSS corporativos y preservación 100% funcional.
 """
 
 import unittest
@@ -11,7 +11,7 @@ class TestDualThemeSupport(unittest.TestCase):
     def setUp(self):
         self.app = create_app()
         self.client = self.app.test_client()
-        self.user_email = "mnavarroi@calidadpucp.pe"
+        self.user_email = "admin.ti@tuempresa.com"
         self.user_password = "admin123"
 
     def test_login_page_has_theme_toggle_and_anti_fouc(self):
@@ -58,31 +58,31 @@ class TestDualThemeSupport(unittest.TestCase):
         self.assertIn('id="btnFirstPage"', html)
         self.assertIn('id="btnLastPage"', html)
 
-    def test_css_files_contain_pucp_tokens(self):
+    def test_css_files_contain_corporate_tokens(self):
         # Verificar static/css/base.css
         with open('static/css/base.css', 'r', encoding='utf-8') as f:
             base_css = f.read()
-        self.assertIn('[data-theme="pucp"]', base_css)
-        self.assertIn('#0c2d5c', base_css)  # Azul PUCP
-        self.assertIn('#9b1325', base_css)  # Granate PUCP
-        self.assertIn('#e6eaf2', base_css)  # Canvas PUCP
+        self.assertIn('[data-theme="corporate"]', base_css)
+        self.assertIn('#0c2d5c', base_css)
+        self.assertIn('#9b1325', base_css)
+        self.assertIn('#e6eaf2', base_css)
         self.assertIn('.theme-toggle-btn', base_css)
 
         # Verificar static/css/dashboard.css
         with open('static/css/dashboard.css', 'r', encoding='utf-8') as f:
             dash_css = f.read()
-        self.assertIn('[data-theme="pucp"]', dash_css)
-        self.assertIn('[data-theme="pucp"] .site-hero', dash_css)
-        self.assertIn('[data-theme="pucp"] .metrics-sticky-wrapper', dash_css)
-        self.assertIn('[data-theme="pucp"] .metric-card-item', dash_css)
-        self.assertIn('[data-theme="pucp"] .documents-table', dash_css)
-        self.assertIn('[data-theme="pucp"] .table-footer-pagination', dash_css)
+        self.assertIn('[data-theme="corporate"]', dash_css)
+        self.assertIn('[data-theme="corporate"] .site-hero', dash_css)
+        self.assertIn('[data-theme="corporate"] .metrics-sticky-wrapper', dash_css)
+        self.assertIn('[data-theme="corporate"] .metric-card-item', dash_css)
+        self.assertIn('[data-theme="corporate"] .documents-table', dash_css)
+        self.assertIn('[data-theme="corporate"] .table-footer-pagination', dash_css)
 
         # Verificar static/css/login.css
         with open('static/css/login.css', 'r', encoding='utf-8') as f:
             login_css = f.read()
-        self.assertIn('[data-theme="pucp"]', login_css)
-        self.assertIn('[data-theme="pucp"] .login-card', login_css)
+        self.assertIn('[data-theme="corporate"]', login_css)
+        self.assertIn('[data-theme="corporate"] .login-card', login_css)
 
     def test_api_functionality_remains_intact(self):
         # Iniciar sesión

@@ -1,4 +1,4 @@
-"""Prueba aislada de arranque limpio multi-empresa con /setup único y cifrado de credenciales."""
+﻿"""Prueba aislada de arranque limpio multi-empresa con /setup único y cifrado de credenciales."""
 import os
 import tempfile
 import unittest

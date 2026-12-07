@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    SP_System - Base CSS & Visual Design Tokens (Dark Institutional Theme)
    Identical to SysAlm dark theme styling
    ========================================================================== */
@@ -516,10 +516,10 @@ tr.fade-out-deleted {
 }
 
 /* ==========================================================================
-   PUCP Institutional Theme (Skill-ColoresFront.md)
+   Corporate Light Theme
    ========================================================================== */
 
-[data-theme="pucp"] {
+[data-theme="corporate"] {
     color-scheme: light;
 
     /* Palette tokens from Skill-ColoresFront.md */
@@ -590,146 +590,146 @@ tr.fade-out-deleted {
     --shadow-modal: 0 24px 70px rgba(12, 45, 92, 0.25);
 }
 
-/* PUCP Theme Switcher State */
-[data-theme="pucp"] .theme-toggle-btn {
+/* Corporate Theme Switcher State */
+[data-theme="corporate"] .theme-toggle-btn {
     background: #ffffff;
     border-color: #d4dce9;
     color: #2d3a4a;
     box-shadow: 0 2px 5px rgba(12, 45, 92, 0.06);
 }
 
-[data-theme="pucp"] .theme-toggle-btn:hover {
+[data-theme="corporate"] .theme-toggle-btn:hover {
     border-color: #0c2d5c;
     background: #f8fafc;
     color: #0c2d5c;
 }
 
-[data-theme="pucp"] .toggle-track {
+[data-theme="corporate"] .toggle-track {
     background: #e2e8f0;
     border-color: #cbd5e1;
 }
 
-[data-theme="pucp"] .toggle-icon-dark {
+[data-theme="corporate"] .toggle-icon-dark {
     color: #94a3b8;
     opacity: 0.5;
 }
 
-[data-theme="pucp"] .toggle-icon-light {
+[data-theme="corporate"] .toggle-icon-light {
     color: #c45a00;
     opacity: 1;
 }
 
-[data-theme="pucp"] .toggle-thumb {
+[data-theme="corporate"] .toggle-thumb {
     transform: translateX(22px);
     background: #0c2d5c;
 }
 
-/* PUCP Header & Base Component Styles */
-[data-theme="pucp"] .app-header {
+/* Corporate Header & Base Component Styles */
+[data-theme="corporate"] .app-header {
     background: #ffffff;
-    border-top: 3px solid #9b1325; /* Granate institucional PUCP */
+    border-top: 3px solid #9b1325; /* Granate institucional */
     border-bottom: 1px solid #d4dce9;
     box-shadow: 0 2px 8px rgba(12, 45, 92, 0.06);
 }
 
-[data-theme="pucp"] .brand-icon {
+[data-theme="corporate"] .brand-icon {
     background: #0c2d5c;
     color: #ffffff;
     box-shadow: 0 4px 12px rgba(12, 45, 92, 0.25);
 }
 
-[data-theme="pucp"] .brand-info h1 {
+[data-theme="corporate"] .brand-info h1 {
     color: #0c2d5c;
 }
 
-[data-theme="pucp"] .brand-info h1 span.tag-m365 {
+[data-theme="corporate"] .brand-info h1 span.tag-m365 {
     background: #eef3fb;
     color: #0c2d5c;
     border: 1px solid #b8cee8;
 }
 
-[data-theme="pucp"] .brand-info p {
+[data-theme="corporate"] .brand-info p {
     color: #5a6b80;
 }
 
-[data-theme="pucp"] .badge.readonly {
+[data-theme="corporate"] .badge.readonly {
     background: #edf7ed;
     border-color: #a8d5aa;
     color: #1a5c20;
 }
 
-[data-theme="pucp"] .badge.status {
+[data-theme="corporate"] .badge.status {
     background: #fffaeb;
     border-color: #f5d980;
     color: #c45a00;
 }
 
-[data-theme="pucp"] .badge.status.live {
+[data-theme="corporate"] .badge.status.live {
     background: #edf7ed;
     border-color: #a8d5aa;
     color: #1a5c20;
 }
 
-[data-theme="pucp"] .badge.status.live .pulse-dot {
+[data-theme="corporate"] .badge.status.live .pulse-dot {
     background: #1a5c20;
     box-shadow: 0 0 10px #1a5c20;
 }
 
-[data-theme="pucp"] .user-profile {
+[data-theme="corporate"] .user-profile {
     background: #f8fafc;
     border: 1px solid #d4dce9;
 }
 
-[data-theme="pucp"] .user-avatar {
+[data-theme="corporate"] .user-avatar {
     background: #0c2d5c;
     color: #ffffff;
     border-color: #0c2d5c;
 }
 
-[data-theme="pucp"] .user-name {
+[data-theme="corporate"] .user-name {
     color: #2d3a4a;
 }
 
-[data-theme="pucp"] .user-role {
+[data-theme="corporate"] .user-role {
     color: #5a6b80;
 }
 
-[data-theme="pucp"] .btn-logout {
+[data-theme="corporate"] .btn-logout {
     background: #fef0f0;
     border: 1px solid #f0a8a8;
     color: #b01c1c;
 }
 
-[data-theme="pucp"] .btn-logout:hover {
+[data-theme="corporate"] .btn-logout:hover {
     background: #b01c1c;
     border-color: #b01c1c;
     color: #ffffff;
 }
 
-[data-theme="pucp"] .toast {
+[data-theme="corporate"] .toast {
     background: #ffffff;
     border: 1px solid #d4dce9;
     color: #2d3a4a;
     box-shadow: 0 12px 30px rgba(12, 45, 92, 0.15);
 }
 
-[data-theme="pucp"] .toast-message {
+[data-theme="corporate"] .toast-message {
     color: #5a6b80;
 }
 
-[data-theme="pucp"] .toast-close:hover {
+[data-theme="corporate"] .toast-close:hover {
     color: #0c2d5c;
 }
 
-[data-theme="pucp"] ::-webkit-scrollbar-track {
+[data-theme="corporate"] ::-webkit-scrollbar-track {
     background: #e6eaf2;
 }
 
-[data-theme="pucp"] ::-webkit-scrollbar-thumb {
+[data-theme="corporate"] ::-webkit-scrollbar-thumb {
     background: #cbd5e1;
 }
 
-[data-theme="pucp"] ::-webkit-scrollbar-thumb:hover {
+[data-theme="corporate"] ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
 }
 

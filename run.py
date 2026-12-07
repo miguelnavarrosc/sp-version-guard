@@ -170,7 +170,7 @@ if __name__ == "__main__":
     server_url = f"http://{local_display_host}:{actual_port}"
 
     logger.info("=" * 60)
-    logger.info("INICIANDO SP_SYSTEM - PUCP CALIDAD - TI")
+    logger.info("INICIANDO SP VERSION GUARD - M365")
     logger.info("Acceso Web Local: %s | Modo Debug: %s", server_url, DEBUG)
     if HOST == "0.0.0.0":
         try:
