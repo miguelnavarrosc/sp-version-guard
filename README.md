@@ -4,6 +4,21 @@ Sistema empresarial para **auditoría en tiempo real, simulación de ahorro y po
 
 Diseñado con arquitectura modular/hexagonal en Python (Flask + Waitress + SQLite), cifrado de credenciales en reposo (`Fernet AES-128-CBC + HMAC-SHA256`), sincronización incremental (**Delta Sync + SSE**) y un **Panel de Administración Global** multi-sitio con programación automática.
 
+> **Rol asumido:** **Practicante de Tecnología** — Diagnóstico de cuota crítica en Microsoft 365, diseño de arquitectura y desarrollo *end-to-end* de la plataforma en producción.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Capa | Tecnologías |
+| :--- | :--- |
+| **Backend & Servidor** | `Python 3.11+`, `Flask`, `Waitress` (WSGI producción) |
+| **Integración Cloud M365** | `Microsoft Graph API`, `MSAL / OAuth 2.0`, `Microsoft Entra ID (Azure AD)` |
+| **Persistencia & Tiempo Real** | `SQLite` (modo WAL concurrente), `Server-Sent Events (SSE)`, `Delta Sync` |
+| **Seguridad & Criptografía** | `Cryptography (Fernet AES-128-CBC + HMAC-SHA256)`, `RBAC`, Primer Arranque Atómico (`/setup`) |
+| **Frontend** | `HTML5`, `CSS3` (Responsive Grid/Flexbox), `JavaScript (Vanilla ES6+)` |
+| **Testing & Automatización** | `pytest`, `Scheduler Worker` propio, scripts `.bat` |
+
 ---
 
 ## 1. El Problema Real y Diagnóstico
