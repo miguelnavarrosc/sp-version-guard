@@ -131,6 +131,12 @@ class SiteRegistry:
         """Recarga sitios dinámicos desde SQLite (útil tras alta/edición en Panel Admin)."""
         self.load_from_db()
 
+    def remove(self, site_key: str) -> None:
+        """Elimina un sitio del registro en memoria."""
+        if not site_key:
+            return
+        self._sites.pop(site_key.lower().strip().rstrip("/"), None)
+
     def get(self, site_key: str) -> Optional[BaseSiteModule]:
         """Obtiene un sitio por su clave canónica (URL)."""
         if not site_key:

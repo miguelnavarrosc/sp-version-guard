@@ -290,9 +290,34 @@
         </div>
     </div>
 </div>
+
+<!-- Modal Confirmación Eliminar Sitio -->
+<div class="admin-modal-overlay hidden" id="deleteSiteModal" role="dialog" aria-modal="true">
+    <div class="admin-modal-card" style="max-width:480px;">
+        <header class="admin-modal-header">
+            <h3><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> Confirmar Eliminación de Sitio</h3>
+            <button type="button" class="btn-admin-secondary" id="btnCancelDeleteSiteX" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+        <div class="admin-modal-body">
+            <p style="margin-top:0;">¿Estás seguro de que deseas eliminar el sitio <strong id="deleteSiteNameLabel"></strong>?</p>
+            <p id="deleteSiteUrlLabel" style="font-size:0.82rem; color:var(--text-muted); word-break:break-all; background:var(--surface-input); padding:8px 10px; border-radius:6px; border:1px solid var(--border-subtle);"></p>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:18px;">
+                Esta acción eliminará el registro del sitio, su programación automática y su caché local en el sistema. <strong>No modifica ni borra archivos en Microsoft 365 SharePoint.</strong>
+            </p>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="btn-admin-secondary" id="btnCancelDeleteSite">Cancelar</button>
+                <button type="button" class="btn-admin-danger" id="btnConfirmDeleteSite">
+                    <i class="fa-solid fa-trash"></i> Sí, Eliminar Sitio
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/admin.js') }}?v=4"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}?v=5"></script>
 <script src="{{ url_for('static', filename='js/sse_listener.js') }}?v=17"></script>
 {% endblock %}

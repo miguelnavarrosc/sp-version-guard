@@ -265,6 +265,41 @@ def toggle_admin_site_status():
     return jsonify({"success": True, "message": f"Estado del sitio actualizado a '{status}'."})
 
 
+@admin_bp.route("/api/admin/sites", methods=["DELETE"])
+@superadmin_required
+def delete_admin_site():
+    data = request.get_json(silent=True) or {}
+    site_key = (data.get("site_key") or "").strip().rstrip("/")
+    if not site_key:
+        return jsonify({"success": False, "error": "site_key es obligatorio."}), 400
+
+    with db.session_scope() as conn:
+        row = conn.execute(
+            "SELECT site_key, name FROM sites WHERE LOWER(RTRIM(site_key, '/')) = LOWER(?)",
+            (site_key,),
+        ).fetchone()
+        if not row:
+            return jsonify({"success": False, "error": "Sitio no encontrado."}), 404
+
+        canonical_key = row["site_key"]
+        site_name = row["name"]
+        conn.execute(
+            """
+            DELETE FROM file_versions
+            WHERE drive_id IN (
+                SELECT drive_id FROM libraries WHERE LOWER(RTRIM(site_key, '/')) = LOWER(?)
+            )
+            """,
+            (site_key,),
+        )
+        for table in ("files", "libraries", "drive_nodes", "sync_state", "sync_requests", "pruning_schedules", "sites"):
+            conn.execute(f"DELETE FROM {table} WHERE LOWER(RTRIM(site_key, '/')) = LOWER(?)", (site_key,))
+
+    site_registry.remove(canonical_key)
+    site_registry.remove(site_key)
+    return jsonify({"success": True, "message": f"Sitio '{site_name}' eliminado correctamente del sistema."})
+
+
 # ==========================================================================
 # 3. Programación Automática de Limpieza (Scheduler) y Ejecución de Prueba
 # ==========================================================================

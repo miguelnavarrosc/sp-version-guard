@@ -129,6 +129,33 @@ class TestAdminAndScheduler(unittest.TestCase):
             self.assertEqual(res.status_code, 200)
             self.assertEqual(res.get_json()["keep_last_n"], 3)
 
+    def test_05_delete_site_requires_superadmin_and_removes_site(self):
+        broken_url = "https://tuempresa.sharepoint.com/sites/Marketing/SitePages/CollabHome.aspx"
+        with db.session_scope() as conn:
+            conn.execute(
+                """
+                INSERT OR REPLACE INTO sites (site_key, name, url, site_id, storage_quota_bytes, slug, status)
+                VALUES (?, ?, ?, '', 26843545600, 'collabhome-aspx', 'inactive')
+                """,
+                (broken_url, "Marketing Roto", broken_url),
+            )
+        from modules.sites.registry import site_registry
+        site_registry.reload_from_db()
+        self.assertIsNotNone(site_registry.get(broken_url))
+
+        with self.client as c:
+            # Non-superadmin cannot delete
+            c.post("/login", json={"email": "admin.ti@tuempresa.com", "password": "admin123"})
+            forbidden = c.delete("/api/admin/sites", json={"site_key": broken_url})
+            self.assertEqual(forbidden.status_code, 403)
+
+            # Superadmin deletes site cleanly
+            c.post("/login", json={"email": "superadmin@tuempresa.com", "password": "Calidad2026#"})
+            ok = c.delete("/api/admin/sites", json={"site_key": broken_url})
+            self.assertEqual(ok.status_code, 200)
+            self.assertTrue(ok.get_json()["success"])
+            self.assertIsNone(site_registry.get(broken_url))
+
 
 if __name__ == "__main__":
     unittest.main()

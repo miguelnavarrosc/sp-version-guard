@@ -231,9 +231,12 @@
                 <td><small>${esc(s.url)}</small></td>
                 <td>${Number(s.storage_used_gb ?? s.storage_quota_gb ?? 0).toFixed(2)} GB</td>
                 <td>${badge}</td>
-                <td style="display:flex; gap:6px;">
+                <td style="display:flex; gap:6px; flex-wrap:wrap;">
                     <a href="/dashboard/${esc(s.slug)}" class="btn-admin-secondary" style="text-decoration:none;">Abrir</a>
                     <button type="button" class="btn-admin-secondary btn-toggle-site" data-site="${esc(s.site_key)}" data-next="${nextStatus}">${btnLabel}</button>
+                    <button type="button" class="btn-admin-danger-outline btn-delete-site" data-site="${esc(s.site_key)}" data-name="${esc(s.name)}" data-url="${esc(s.url)}">
+                        <i class="fa-solid fa-trash"></i> Eliminar
+                    </button>
                 </td>
             </tr>`;
         }).join("");
@@ -250,7 +253,55 @@
                 if (data.success) loadSitesAndSchedules();
             });
         });
+
+        tbody.querySelectorAll(".btn-delete-site").forEach(btn => {
+            btn.addEventListener("click", () => openDeleteSiteModal(btn.dataset.site, btn.dataset.name, btn.dataset.url));
+        });
     }
+
+    let pendingDeleteSiteKey = null;
+
+    function openDeleteSiteModal(siteKey, siteName, siteUrl) {
+        const modal = el("deleteSiteModal");
+        if (!modal) return;
+        pendingDeleteSiteKey = siteKey;
+        if (el("deleteSiteNameLabel")) el("deleteSiteNameLabel").textContent = siteName || siteKey;
+        if (el("deleteSiteUrlLabel")) el("deleteSiteUrlLabel").textContent = siteUrl || siteKey;
+        modal.classList.remove("hidden");
+    }
+
+    function closeDeleteSiteModal() {
+        pendingDeleteSiteKey = null;
+        el("deleteSiteModal")?.classList.add("hidden");
+    }
+
+    el("btnCancelDeleteSite")?.addEventListener("click", closeDeleteSiteModal);
+    el("btnCancelDeleteSiteX")?.addEventListener("click", closeDeleteSiteModal);
+    el("deleteSiteModal")?.addEventListener("click", (e) => {
+        if (e.target === el("deleteSiteModal")) closeDeleteSiteModal();
+    });
+
+    el("btnConfirmDeleteSite")?.addEventListener("click", async () => {
+        if (!pendingDeleteSiteKey) return;
+        const btn = el("btnConfirmDeleteSite");
+        const targetKey = pendingDeleteSiteKey;
+        if (btn) btn.disabled = true;
+        try {
+            const res = await fetch("/api/admin/sites", {
+                method: "DELETE",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ site_key: targetKey })
+            });
+            const data = await res.json();
+            showFeedback(data.message || data.error, !data.success);
+            closeDeleteSiteModal();
+            if (data.success) loadSitesAndSchedules();
+        } catch (err) {
+            showFeedback("Error al eliminar el sitio.", true);
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
 
     async function loadLogs() {
         const siteFilter = el("logsSiteFilter")?.value || "*";
