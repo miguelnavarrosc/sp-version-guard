@@ -1,0 +1,735 @@
+/* ==========================================================================
+   SP_System - Base CSS & Visual Design Tokens (Dark Institutional Theme)
+   Identical to SysAlm dark theme styling
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* Palette tokens */
+    --bg-main: #0b1329;
+    --bg-darker: #070c1b;
+    --bg-gradient: linear-gradient(135deg, #0b1427 0%, #0c1528 65%, #171735 100%);
+    --surface-header: #0d1729;
+    --surface-nav: #152137;
+    --surface-card: #162033;
+    --surface-card-alt: #1a273c;
+    --surface-card-hover: #1e2e47;
+    --surface-input: #101a2e;
+    --surface-overlay: rgba(3, 8, 18, 0.88);
+
+    /* Borders */
+    --border-line: #334155;
+    --border-subtle: #283750;
+    --border-card: #2d3c55;
+    --border-focus: #3b82f6;
+
+    /* Text */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+
+    /* Accent colors */
+    --blue-accent: #3b82f6;
+    --blue-hover: #2563eb;
+    --blue-bg: #173869;
+    --blue-border: #255da5;
+    --blue-text: #60a5fa;
+
+    --green-accent: #15c79a;
+    --green-bg: #103d39;
+    --green-border: #16755b;
+    --green-text: #34d399;
+
+    --red-accent: #fa5264;
+    --red-bg: #4b2634;
+    --red-border: #8e3041;
+    --red-text: #fda4af;
+
+    --amber-accent: #f59e0b;
+    --amber-bg: #4a3820;
+    --amber-border: #8a6217;
+    --amber-text: #fbbf24;
+
+    --orange-accent: #ff922b;
+    --orange-bg: #45351f;
+    --orange-border: #865d13;
+    --orange-text: #ffd75d;
+
+    --purple-accent: #8b5cf6;
+    --purple-bg: #302a61;
+    --purple-border: #5c3c92;
+    --purple-text: #cb93ff;
+
+    --cyan-accent: #22c8d8;
+    --cyan-bg: #153d51;
+    --cyan-border: #1f647e;
+    --cyan-text: #36d6e5;
+
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.5);
+    --shadow-modal: 0 28px 90px rgba(0, 0, 0, 0.7);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--blue-accent);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: #60a5fa;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+input, select, textarea {
+    font-family: inherit;
+}
+
+/* ==========================================================================
+   Header & Navbar (SysAlm Style)
+   ========================================================================== */
+
+.app-header {
+    height: 70px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface-header);
+    border-top: 3px solid #38bdf8;
+    border-bottom: 1px solid var(--border-line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 22px;
+    background: linear-gradient(145deg, #3b82f6, #6366f1);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+}
+
+.brand-info h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+}
+
+.brand-info h1 span.tag-m365 {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: #1e3a8a;
+    color: #93c5fd;
+    border: 1px solid #2563eb;
+    text-transform: uppercase;
+}
+
+.brand-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    border: 1px solid var(--border-subtle);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge.site-badge {
+    background: #172a45;
+    border-color: #2b4970;
+    color: #93c5fd;
+}
+
+.badge.readonly {
+    background: rgba(8, 59, 55, 0.7);
+    border-color: #0b6758;
+    color: #20d3ae;
+}
+
+.badge.status {
+    background: rgba(57, 42, 17, 0.7);
+    border-color: #7d5511;
+    color: #f5b42e;
+}
+
+.badge.status.live {
+    background: rgba(16, 58, 49, 0.7);
+    border-color: #16755b;
+    color: #34d399;
+}
+
+.badge.status.live .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+    animation: pulse 1.6s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 14px #34d399; }
+    100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+/* User Card in Navbar */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px;
+    background: #131f36;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1e3a8a;
+    color: #93c5fd;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid #3b82f6;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.user-role {
+    font-size: 10px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    background: #231d28;
+    border: 1px solid #572b38;
+    color: #fda4af;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.btn-logout:hover {
+    background: #3b1e28;
+    border-color: #8e3041;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Toast Notifications (SSE Event feedback)
+   ========================================================================== */
+
+#toastContainer {
+    position: fixed;
+    top: 96px;
+    right: 28px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    min-width: 320px;
+    max-width: 440px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: #162238;
+    border: 1px solid var(--border-card);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-primary);
+    animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s ease;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast.toast-leave {
+    transform: translateX(50px);
+    opacity: 0;
+}
+
+.toast.toast-delete {
+    border-left: 4px solid var(--red-accent);
+}
+
+.toast.toast-delete .toast-icon {
+    color: var(--red-accent);
+}
+
+.toast.toast-update {
+    border-left: 4px solid var(--blue-accent);
+}
+
+.toast.toast-update .toast-icon {
+    color: var(--blue-accent);
+}
+
+.toast.toast-storage {
+    border-left: 4px solid var(--green-accent);
+}
+
+.toast.toast-storage .toast-icon {
+    color: var(--green-accent);
+}
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.toast-message {
+    font-size: 12px;
+    color: var(--text-muted);
+    word-break: break-word;
+}
+
+.toast-close {
+    background: transparent;
+    color: var(--text-subtle);
+    font-size: 14px;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.toast-close:hover {
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Animations for SSE row deletion
+   ========================================================================== */
+
+tr.row-deleting {
+    background-color: rgba(250, 82, 100, 0.28) !important;
+    color: #fda4af !important;
+    transition: background-color 0.2s ease, opacity 0.4s ease, transform 0.4s ease;
+}
+
+tr.fade-out-deleted {
+    opacity: 0 !important;
+    transform: scale(0.96) translateX(-20px);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d1729;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a3952;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3b5072;
+}
+
+/* ==========================================================================
+   Dual Theme Switch Button
+   ========================================================================== */
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: #131f36;
+    border: 1px solid var(--border-subtle);
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.theme-toggle-btn:hover {
+    border-color: #3b82f6;
+    background: #192845;
+    color: #ffffff;
+}
+
+.toggle-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 46px;
+    height: 24px;
+    background: #09101f;
+    border: 1px solid #283750;
+    border-radius: var(--radius-pill);
+    padding: 0 4px;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.toggle-icon {
+    font-size: 11px;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.toggle-icon-dark {
+    color: #fbbf24;
+}
+
+.toggle-icon-light {
+    color: #64748b;
+    opacity: 0.5;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3b82f6;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+    z-index: 1;
+}
+
+.toggle-label {
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   PUCP Institutional Theme (Skill-ColoresFront.md)
+   ========================================================================== */
+
+[data-theme="pucp"] {
+    color-scheme: light;
+
+    /* Palette tokens from Skill-ColoresFront.md */
+    --bg-main: #e6eaf2;
+    --bg-darker: #d8dfeb;
+    --bg-gradient: #e6eaf2;
+    --surface-header: #ffffff;
+    --surface-nav: #ffffff;
+    --surface-card: #ffffff;
+    --surface-card-alt: #f8fafc;
+    --surface-card-hover: #f1f5f9;
+    --surface-input: #f8fafc;
+    --surface-overlay: rgba(12, 45, 92, 0.65);
+
+    /* Borders */
+    --border-line: #d4dce9;
+    --border-subtle: #e2e8f0;
+    --border-card: #d4dce9;
+    --border-focus: #0c2d5c;
+
+    /* Text */
+    --text-primary: #2d3a4a;
+    --text-secondary: #475569;
+    --text-muted: #5a6b80;
+    --text-subtle: #9aafc6;
+
+    /* Brand and Accents */
+    --blue-accent: #0c2d5c;
+    --blue-hover: #163d73;
+    --blue-bg: #eef3fb;
+    --blue-border: #b8cee8;
+    --blue-text: #0c2d5c;
+
+    --green-accent: #1a5c20;
+    --green-bg: #edf7ed;
+    --green-border: #a8d5aa;
+    --green-text: #1a5c20;
+
+    --red-accent: #b01c1c;
+    --red-bg: #fef0f0;
+    --red-border: #f0a8a8;
+    --red-text: #b01c1c;
+
+    --amber-accent: #c45a00;
+    --amber-bg: #fffaeb;
+    --amber-border: #f5d980;
+    --amber-text: #c45a00;
+
+    --orange-accent: #c45a00;
+    --orange-bg: #fffaeb;
+    --orange-border: #f5d980;
+    --orange-text: #c45a00;
+
+    --purple-accent: #0c2d5c;
+    --purple-bg: #eef3fb;
+    --purple-border: #b8cee8;
+    --purple-text: #0c2d5c;
+
+    --cyan-accent: #0c2d5c;
+    --cyan-bg: #eef3fb;
+    --cyan-border: #b8cee8;
+    --cyan-text: #0c2d5c;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(12, 45, 92, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.04), 0 12px 40px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 12px 28px rgba(12, 45, 92, 0.12);
+    --shadow-modal: 0 24px 70px rgba(12, 45, 92, 0.25);
+}
+
+/* PUCP Theme Switcher State */
+[data-theme="pucp"] .theme-toggle-btn {
+    background: #ffffff;
+    border-color: #d4dce9;
+    color: #2d3a4a;
+    box-shadow: 0 2px 5px rgba(12, 45, 92, 0.06);
+}
+
+[data-theme="pucp"] .theme-toggle-btn:hover {
+    border-color: #0c2d5c;
+    background: #f8fafc;
+    color: #0c2d5c;
+}
+
+[data-theme="pucp"] .toggle-track {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+[data-theme="pucp"] .toggle-icon-dark {
+    color: #94a3b8;
+    opacity: 0.5;
+}
+
+[data-theme="pucp"] .toggle-icon-light {
+    color: #c45a00;
+    opacity: 1;
+}
+
+[data-theme="pucp"] .toggle-thumb {
+    transform: translateX(22px);
+    background: #0c2d5c;
+}
+
+/* PUCP Header & Base Component Styles */
+[data-theme="pucp"] .app-header {
+    background: #ffffff;
+    border-top: 3px solid #9b1325; /* Granate institucional PUCP */
+    border-bottom: 1px solid #d4dce9;
+    box-shadow: 0 2px 8px rgba(12, 45, 92, 0.06);
+}
+
+[data-theme="pucp"] .brand-icon {
+    background: #0c2d5c;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(12, 45, 92, 0.25);
+}
+
+[data-theme="pucp"] .brand-info h1 {
+    color: #0c2d5c;
+}
+
+[data-theme="pucp"] .brand-info h1 span.tag-m365 {
+    background: #eef3fb;
+    color: #0c2d5c;
+    border: 1px solid #b8cee8;
+}
+
+[data-theme="pucp"] .brand-info p {
+    color: #5a6b80;
+}
+
+[data-theme="pucp"] .badge.readonly {
+    background: #edf7ed;
+    border-color: #a8d5aa;
+    color: #1a5c20;
+}
+
+[data-theme="pucp"] .badge.status {
+    background: #fffaeb;
+    border-color: #f5d980;
+    color: #c45a00;
+}
+
+[data-theme="pucp"] .badge.status.live {
+    background: #edf7ed;
+    border-color: #a8d5aa;
+    color: #1a5c20;
+}
+
+[data-theme="pucp"] .badge.status.live .pulse-dot {
+    background: #1a5c20;
+    box-shadow: 0 0 10px #1a5c20;
+}
+
+[data-theme="pucp"] .user-profile {
+    background: #f8fafc;
+    border: 1px solid #d4dce9;
+}
+
+[data-theme="pucp"] .user-avatar {
+    background: #0c2d5c;
+    color: #ffffff;
+    border-color: #0c2d5c;
+}
+
+[data-theme="pucp"] .user-name {
+    color: #2d3a4a;
+}
+
+[data-theme="pucp"] .user-role {
+    color: #5a6b80;
+}
+
+[data-theme="pucp"] .btn-logout {
+    background: #fef0f0;
+    border: 1px solid #f0a8a8;
+    color: #b01c1c;
+}
+
+[data-theme="pucp"] .btn-logout:hover {
+    background: #b01c1c;
+    border-color: #b01c1c;
+    color: #ffffff;
+}
+
+[data-theme="pucp"] .toast {
+    background: #ffffff;
+    border: 1px solid #d4dce9;
+    color: #2d3a4a;
+    box-shadow: 0 12px 30px rgba(12, 45, 92, 0.15);
+}
+
+[data-theme="pucp"] .toast-message {
+    color: #5a6b80;
+}
+
+[data-theme="pucp"] .toast-close:hover {
+    color: #0c2d5c;
+}
+
+[data-theme="pucp"] ::-webkit-scrollbar-track {
+    background: #e6eaf2;
+}
+
+[data-theme="pucp"] ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+}
+
+[data-theme="pucp"] ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+

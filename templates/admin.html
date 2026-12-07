@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}Administración Global — SP_System M365{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}?v=1">
+{% endblock %}
+
+{% block content %}
+<main class="admin-container">
+    <section class="admin-hero">
+        <div class="admin-hero-title">
+            <div class="admin-hero-icon">
+                <i class="fa-solid fa-sliders"></i>
+            </div>
+            <div>
+                <h2>Panel de Administración Global</h2>
+                <p>Gestión centralizada de sitios SharePoint, usuarios, programación automática y registros de limpieza.</p>
+            </div>
+        </div>
+        <div class="admin-quick-sites" id="adminQuickSites">
+            {% for s in all_sites %}
+            <a href="/dashboard/{{ s.slug }}" class="btn-site-link" title="Ir al dashboard de {{ s.name }}">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> {{ s.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div id="adminFeedback" class="admin-feedback" role="status"></div>
+
+    <nav class="admin-tabs" aria-label="Secciones de administración">
+        <button type="button" class="admin-tab-btn active" data-tab="schedules">
+            <i class="fa-solid fa-clock"></i> Programación Automática
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="logs">
+            <i class="fa-solid fa-list-check"></i> Historial y Logs de Limpieza
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="sites">
+            <i class="fa-solid fa-building-columns"></i> Sitios SharePoint
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="users">
+            <i class="fa-solid fa-users-gear"></i> Usuarios y Roles
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="credentials">
+            <i class="fa-solid fa-key"></i> Configuración API (M365)
+        </button>
+    </nav>
+
+    <!-- TAB 1: Programación Automática -->
+    <section class="admin-tab-pane active" id="tab-schedules">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fa-solid fa-robot"></i> Reglas de Limpieza Automática por Sitio</h3>
+                <button type="button" class="btn-admin-secondary" id="btnReloadSchedules">
+                    <i class="fa-solid fa-rotate"></i> Actualizar
+                </button>
+            </div>
+            <div class="schedule-grid" id="schedulesGrid">
+                <p style="color: var(--text-muted);">Cargando programaciones…</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 2: Historial y Logs -->
+    <section class="admin-tab-pane" id="tab-logs">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Historial de Ejecuciones (Automáticas y Manuales)</h3>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <select id="logsSiteFilter" style="padding:7px 10px; border-radius:6px; border:1px solid var(--border-line); background:var(--surface-input); color:var(--text-primary);">
+                        <option value="*">Todos los sitios</option>
+                    </select>
+                    <button type="button" class="btn-admin-secondary" id="btnReloadLogs">
+                        <i class="fa-solid fa-rotate"></i> Actualizar Logs
+                    </button>
+                </div>
+            </div>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Inicio</th>
+                            <th>Sitio</th>
+                            <th>Origen</th>
+                            <th>Modo</th>
+                            <th>Conservar</th>
+                            <th>Archivos</th>
+                            <th>Versiones</th>
+                            <th>GB Liberados</th>
+                            <th>Estado</th>
+                            <th>Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsTableBody">
+                        <tr><td colspan="10">Cargando historial…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 3: Sitios SharePoint -->
+    <section class="admin-tab-pane" id="tab-sites">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fa-solid fa-plus-circle"></i> Registrar Nuevo Sitio SharePoint</h3>
+            </div>
+            <form id="formCreateSite" class="admin-inline-form">
+                <div class="form-field">
+                    <label for="newSiteName">Nombre visible</label>
+                    <input type="text" id="newSiteName" placeholder="Ej: Dirección Académica" required>
+                </div>
+                <div class="form-field">
+                    <label for="newSiteUrl">URL del Sitio SharePoint</label>
+                    <input type="url" id="newSiteUrl" placeholder="https://calidadpucp.sharepoint.com/sites/..." required>
+                </div>
+                <div class="form-field">
+                    <label for="newSiteSlug">Slug (ruta URL, opcional)</label>
+                    <input type="text" id="newSiteSlug" placeholder="ej: direccion-academica">
+                </div>
+                <div class="form-field">
+                    <label for="newSiteQuota">Cuota inicial (GB, temporal)</label>
+                    <input type="number" id="newSiteQuota" value="25" min="1" step="0.1" title="Valor de respaldo hasta que Microsoft Graph sincronice el uso real">
+                </div>
+                <div class="form-field">
+                    <label for="newSiteId">Site ID Graph (opcional)</label>
+                    <input type="text" id="newSiteId" placeholder="Auto-resuelve si se deja vacío">
+                </div>
+                <div class="form-field">
+                    <button type="submit" class="btn-admin-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Agregar Sitio
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fa-solid fa-sitemap"></i> Sitios Registrados</h3>
+            </div>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Slug</th>
+                            <th>URL</th>
+                            <th>Uso M365 (GB)</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sitesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 4: Usuarios y Roles -->
+    <section class="admin-tab-pane" id="tab-users">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fa-solid fa-user-plus"></i> Crear Nuevo Usuario</h3>
+            </div>
+            <form id="formCreateUser" class="admin-inline-form">
+                <div class="form-field">
+                    <label for="newUserEmail">Correo</label>
+                    <input type="email" id="newUserEmail" placeholder="usuario@calidadpucp.pe" required>
+                </div>
+                <div class="form-field">
+                    <label for="newUserName">Nombre Completo</label>
+                    <input type="text" id="newUserName" placeholder="Nombre Apellido" required>
+                </div>
+                <div class="form-field">
+                    <label for="newUserPass">Contraseña</label>
+                    <input type="password" id="newUserPass" placeholder="Mínimo 6 caracteres" required>
+                </div>
+                <div class="form-field">
+                    <label for="newUserRole">Rol</label>
+                    <select id="newUserRole">
+                        <option value="operator">operator (Solo lectura y ejecución manual)</option>
+                        <option value="admin">admin (Puede ajustar versiones del sitio)</option>
+                        <option value="superadmin">superadmin (Acceso global)</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="newUserSite">Sitio Asignado</label>
+                    <select id="newUserSite"></select>
+                </div>
+                <div class="form-field">
+                    <button type="submit" class="btn-admin-primary">
+                        <i class="fa-solid fa-user-check"></i> Crear Usuario
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fa-solid fa-users"></i> Usuarios del Sistema</h3>
+            </div>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Correo</th>
+                            <th>Nombre</th>
+                            <th>Rol</th>
+                            <th>Sitio Asignado</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 5: Configuración API (Microsoft Graph M365) -->
+    <section class="admin-tab-pane" id="tab-credentials">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fa-solid fa-key"></i> Credenciales de Microsoft Graph API (Azure App Registration)</h3>
+                <span id="credStatusPill" class="pill pill-amber">Verificando…</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
+                Configura aquí la App Registration de Microsoft Entra ID (Azure AD) de tu organización. Se guarda en
+                <code>config/graph_credentials.json</code> (excluido de Git) y se aplica de inmediato sin reiniciar el servidor.
+            </p>
+            <form id="formGraphCredentials" class="schedule-form-row" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top:14px;">
+                <div class="form-field">
+                    <label for="credTenantId">Directory (Tenant) ID</label>
+                    <input type="text" id="credTenantId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" required>
+                </div>
+                <div class="form-field">
+                    <label for="credClientId">Application (Client) ID</label>
+                    <input type="text" id="credClientId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" required>
+                </div>
+                <div class="form-field">
+                    <label for="credClientSecret">Client Secret</label>
+                    <input type="password" id="credClientSecret" placeholder="Ingrese Client Secret (o deje vacío para mantener)">
+                    <small id="credSecretHint" style="color:var(--text-muted); font-size:0.75rem;"></small>
+                </div>
+                <div class="form-field" style="justify-content:flex-end; flex-direction:row; align-items:flex-end; gap:10px;">
+                    <button type="button" id="btnTestGraphCredentials" class="btn-admin-warning">
+                        <i class="fa-solid fa-plug-circle-check"></i> Probar Conexión M365
+                    </button>
+                    <button type="submit" class="btn-admin-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar Credenciales
+                    </button>
+                </div>
+            </form>
+            <div style="margin-top:16px; padding:12px; border-radius:8px; background:var(--surface-input); border:1px solid var(--border-subtle); font-size:0.8rem; color:var(--text-muted);">
+                <strong>Permisos de Aplicación requeridos en Azure Portal (API Permissions → Microsoft Graph → Application):</strong>
+                <code>Files.ReadWrite.All</code>, <code>Sites.Manage.All</code> (o <code>Sites.ReadWrite.All</code>) y <code>Reports.Read.All</code> (con Admin Consent otorgado).
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Modal Detalle de Registros Limpiados -->
+<div class="admin-modal-overlay hidden" id="logItemsModal" role="dialog" aria-modal="true">
+    <div class="admin-modal-card">
+        <header class="admin-modal-header">
+            <h3 id="logItemsModalTitle">Detalle de Registros Limpiados</h3>
+            <button type="button" class="btn-admin-secondary" id="btnCloseLogItemsModal">
+                <i class="fa-solid fa-xmark"></i> Cerrar
+            </button>
+        </header>
+        <div class="admin-modal-body">
+            <p id="logItemsModalMeta" style="margin-top:0; font-size:0.84rem; color:var(--text-muted);"></p>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Archivo</th>
+                            <th>Ruta</th>
+                            <th>Versión</th>
+                            <th>Tamaño</th>
+                            <th>Acción</th>
+                            <th>Fecha / Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logItemsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin.js') }}?v=4"></script>
+<script src="{{ url_for('static', filename='js/sse_listener.js') }}?v=17"></script>
+{% endblock %}

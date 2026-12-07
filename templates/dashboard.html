@@ -1,0 +1,599 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard {{ site.name }} — SP_System M365{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}?v=17">
+{% endblock %}
+
+{% block content %}
+<main class="dashboard-container" data-site-key="{{ site.site_key }}" data-user-role="{{ current_user.role if current_user else 'operator' }}">
+
+    <!-- 1. Site Hero Header -->
+    <section class="site-hero" aria-label="Cabecera del sitio">
+        <div class="site-hero-title">
+            <div class="site-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><circle cx="7" cy="15" r="4"/><circle cx="16.5" cy="15.5" r="3.5"/></svg>
+            </div>
+            <div>
+                <h2 id="siteTitle">{{ site.name }}</h2>
+                <div class="site-badges-wrap">
+                    <span class="modal-chip active" id="siteStatusBadge">
+                        <span class="status-dot-sm"></span> Activo
+                    </span>
+                    <span class="modal-chip" id="siteAutoScheduleChip" title="Programación automática de limpieza">
+                        <span id="siteAutoScheduleText">Auto: Sin programar</span>
+                    </span>
+                    <button type="button" class="modal-chip chip-btn-purple" id="btnOpenSitePruningLogs" title="Ver programación e historial de limpieza de este sitio">
+                        Historial Poda
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-hero-actions">
+            <!-- Compact Header Optimization Widget (Poda de Versiones) -->
+            <div class="hero-pruning-widget pruning-panel" id="heroPruningWidget" title="Optimización de almacenamiento: poda de versiones conservando las últimas N versiones">
+                <div class="hero-pruning-top-row">
+                    <span class="hero-pruning-badge" id="heroPruningBadge" title="Modo seguro activo: cero borrados destructivos en SharePoint">
+                        Modo Simulación Seguro
+                    </span>
+                </div>
+                <div class="hero-pruning-controls-row">
+                    <div class="hero-pruning-input-wrap">
+                        <button type="button" id="btnKeepDec" class="stepper-btn" aria-label="Reducir versiones">−</button>
+                        <label for="keepVersionsInput">Conservar:</label>
+                        <input 
+                            type="number" 
+                            id="keepVersionsInput" 
+                            min="1" 
+                            max="100" 
+                            value="10" 
+                            title="Número de versiones anteriores a conservar"
+                            aria-label="Versiones anteriores a conservar"
+                        >
+                        <span class="hero-pruning-unit">vers.</span>
+                        <button type="button" id="btnKeepInc" class="stepper-btn" aria-label="Aumentar versiones">+</button>
+                    </div>
+
+                    <!-- Interruptor Simulación / Modo Real -->
+                    <div class="pruning-toggle-wrap" title="Interruptor de modo: Encendido = Simulación | Apagado = Modo Real (SharePoint)">
+                        <label class="pruning-switch">
+                            <input type="checkbox" id="pruningModeSwitch" checked aria-label="Interruptor de modo simulación">
+                            <span class="pruning-slider"></span>
+                        </label>
+                        <span class="pruning-toggle-label" id="pruningToggleLabel">SIMULACIÓN</span>
+                    </div>
+
+                    <button type="button" id="btnSimulatePruning" class="btn-hero-prune" title="Ejecutar simulación de limpieza">
+                        <span id="btnPruningIcon" class="hidden"></span>
+                        <span id="btnPruningLabel">Simular Limpieza</span>
+                    </button>
+
+                    <a 
+                        id="portalWebUrl" 
+                        class="btn-open-portal" 
+                        href="{{ site.url }}" 
+                        target="_blank" 
+                        rel="noopener"
+                    >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        <span>Abrir portal en SharePoint</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Executive 5-Card KPI Grid -->
+    <div class="metrics-sticky-wrapper" id="metricsStickyWrapper">
+        <section class="metric-grid-5" aria-label="Métricas de almacenamiento en vivo">
+            <!-- 1. Cobertura confirmada (Destacada con barra segmentada) -->
+            <article class="metric-card-item theme-cyan metric-card-featured">
+                <div class="metric-top">
+                    <label>Cobertura confirmada</label>
+                    <span class="metric-badge-pct" title="Porcentaje de almacenamiento identificado respecto al reporte oficial">
+                        <span id="metricCoverage">—</span>
+                    </span>
+                </div>
+                <strong id="metricIdentified">—</strong>
+                <div class="metric-sub-inline">
+                    de <span id="metricTotal">—</span> informados <span id="metricSource">(Reporte M365)</span>
+                </div>
+                <div class="coverage-bar-wrap segmented-bar">
+                    <div id="segBarActive" class="seg-bar-part seg-active" style="width: 0%;"></div>
+                    <div id="segBarVersions" class="seg-bar-part seg-versions" style="width: 0%;"></div>
+                    <div id="segBarRecycle" class="seg-bar-part seg-recycle" style="width: 0%;"></div>
+                </div>
+                <div id="coverageBarFill" style="display:none;"></div>
+                <div class="coverage-legend" id="metricCoverageSub">
+                    <span><i class="dot-legend dot-active"></i> Activo: <b id="legendActive">—</b></span>
+                    <span><i class="dot-legend dot-versions"></i> Historial: <b id="legendVersions">—</b></span>
+                    <span><i class="dot-legend dot-recycle"></i> Papelera: <b id="legendRecycle">—</b></span>
+                </div>
+            </article>
+
+            <!-- 2. Contenido activo -->
+            <article class="metric-card-item theme-green">
+                <div class="metric-top">
+                    <span class="metric-icon-badge icon-green" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </span>
+                </div>
+                <label>Contenido activo</label>
+                <strong id="metricActive">—</strong>
+                <small id="metricActiveSub">Archivos vivos catalogados</small>
+            </article>
+
+            <!-- 3. Historial medido -->
+            <article class="metric-card-item theme-red">
+                <div class="metric-top">
+                    <span class="metric-icon-badge icon-red" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </span>
+                </div>
+                <label>Historial medido</label>
+                <strong id="metricVersions">—</strong>
+                <small id="metricVersionsSub">Versiones anteriores</small>
+            </article>
+
+            <!-- 4. Papelera de reciclaje -->
+            <article class="metric-card-item theme-amber">
+                <div class="metric-top">
+                    <span class="metric-icon-badge icon-amber" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                    </span>
+                </div>
+                <label>Papelera de reciclaje</label>
+                <strong id="metricRecycle">—</strong>
+                <small id="metricRecycleSub">Elementos eliminados vivos</small>
+            </article>
+
+            <!-- 5. Documentos -->
+            <article class="metric-card-item theme-blue">
+                <div class="metric-top">
+                    <span class="metric-icon-badge icon-blue" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                    </span>
+                </div>
+                <label>Documentos</label>
+                <strong id="metricItems">—</strong>
+                <small><span id="metricLibrariesSub">0 bibliotecas</span> · Desfase <span id="metricOverlap">0 B</span></small>
+            </article>
+        </section>
+    </div>
+
+    <!-- 3. Unified Catalog Card (Tabs + Filters + Toolbar + Table + Pagination) -->
+    <section class="catalog-shell">
+        <!-- Row 1: View Switcher (left) + Category Pills (right) -->
+        <div class="catalog-top-row">
+            <div class="view-tabs">
+                <button type="button" class="view-tab active" data-view="items" id="tabViewItems">
+                    Documentos encontrados <span class="tab-count-badge" id="tabCountItems">—</span>
+                </button>
+                <button type="button" class="view-tab" data-view="libraries" id="tabViewLibraries">
+                    Bibliotecas
+                </button>
+            </div>
+
+            <div class="category-tabs" aria-label="Filtros de categoría de contenido">
+                <button type="button" class="category-btn active" data-category="all" id="catBtnAll">
+                    Todo <span id="countAll">—</span>
+                </button>
+                <button type="button" class="category-btn" data-category="visible" id="catBtnVisible">
+                    Archivos visibles <span id="countVisible">—</span>
+                </button>
+                <button type="button" class="category-btn" data-category="versions" id="catBtnVersions">
+                    Con versiones <span id="countVersions">—</span>
+                </button>
+                <button type="button" class="category-btn" data-category="system_hidden" id="catBtnHidden">
+                    Oculto / sistema <span id="countHidden">—</span>
+                </button>
+                <button type="button" class="category-btn" data-category="recycle_bin" id="catBtnRecycle">
+                    Papelera <span id="countRecycle">—</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Row 2: Search + Sort + PageSize (10 default) + Refresh + Export + Count -->
+        <div class="dashboard-action-bar" aria-label="Acciones y búsqueda de documentos">
+            <div class="action-bar-left">
+                <div class="search-box-inline">
+                    <svg class="search-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input 
+                        type="search" 
+                        id="searchInput" 
+                        placeholder="Buscar documento, biblioteca o ruta…" 
+                        aria-label="Buscar documentos"
+                    >
+                </div>
+                <select id="sortFilter" class="select-control" aria-label="Ordenar documentos">
+                    <option value="size_desc" selected>Mayor impacto primero</option>
+                    <option value="size_asc">Menor impacto primero</option>
+                    <option value="versions_desc">Más versiones primero</option>
+                    <option value="date_desc">Más recientes primero</option>
+                    <option value="name_asc">Nombre A–Z</option>
+                </select>
+                <select id="pageSizeSelect" class="select-control" aria-label="Documentos por página">
+                    <option value="10" selected>10 por página</option>
+                    <option value="25">25 por página</option>
+                    <option value="50">50 por página</option>
+                </select>
+                <button type="button" id="btnRefresh" class="btn-refresh" title="Recargar catálogo de documentos">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    <span>Actualizar</span>
+                </button>
+                <a id="btnExport" class="btn-export" href="/api/site/export?view=items" download title="Exportar vista a CSV">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Exportar vista</span>
+                </a>
+            </div>
+            <div class="action-bar-right">
+                <span id="resultMeta" class="result-meta-badge">Cargando…</span>
+            </div>
+        </div>
+
+    <!-- 5. Document Table Panel (Vista Documentos) -->
+    <section class="table-panel view-pane active" id="viewPaneItems" aria-label="Tabla de documentos de SharePoint">
+        <div class="table-wrap">
+            <table class="documents-table">
+                <colgroup>
+                    <col class="col-doc">
+                    <col class="col-ext">
+                    <col class="col-lib">
+                    <col class="col-size">
+                    <col class="col-versions">
+                    <col class="col-history">
+                    <col class="col-date">
+                    <col class="col-location">
+                    <col class="col-actions">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Ext.</th>
+                        <th>Biblioteca</th>
+                        <th>Activo</th>
+                        <th>Versiones</th>
+                        <th>Historial</th>
+                        <th>Modificación</th>
+                        <th>Dirección del archivo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="documentsTableBody">
+                    <tr>
+                        <td colspan="9" class="table-empty-cell">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Cargando catálogo institucional…
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Pagination Footer (Large Screens Aesthetic Style) -->
+        <footer class="table-footer-pagination">
+            <span id="itemsPageInfo" class="page-info">Cargando documentos…</span>
+
+            <div class="pagination-controls" id="paginationControls">
+                <!-- First Page: << -->
+                <button type="button" id="btnFirstPage" class="pagination-btn pagination-nav-btn" title="Primera página (Pág. 1)" disabled>&lt;&lt;</button>
+
+                <!-- Previous Page: < -->
+                <button type="button" id="btnPreviousPage" class="pagination-btn pagination-nav-btn" title="Página anterior" disabled>&lt;</button>
+
+                <!-- Dynamic Page Numbers Container (Primeras 3, Ventana actual, Últimas 3) -->
+                <div id="paginationPages" class="pagination-pages-wrap"></div>
+
+                <!-- Next Page: > -->
+                <button type="button" id="btnNextPage" class="pagination-btn pagination-nav-btn" title="Página siguiente">&gt;</button>
+
+                <!-- Last Page: >> -->
+                <button type="button" id="btnLastPage" class="pagination-btn pagination-nav-btn" title="Última página">&gt;&gt;</button>
+
+                <!-- Direct Jump Input (as shown in Large Screens mockup) -->
+                <div class="pagination-jump-box">
+                    <span class="jump-label">Ir a:</span>
+                    <input type="number" id="pageDirectInput" class="page-jump-input" min="1" placeholder="1" title="Escriba número y presione Enter">
+                    <span id="itemsPageBadge" class="page-badge">—</span>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- 5.1 Libraries Table Panel (Vista Bibliotecas) -->
+    <section class="table-panel view-pane" id="viewPaneLibraries" style="display: none;" aria-label="Tabla de bibliotecas del portal">
+        <div class="table-wrap">
+            <table class="documents-table libraries-table">
+                <thead>
+                    <tr>
+                        <th>Biblioteca</th>
+                        <th>Portal</th>
+                        <th>Categoría</th>
+                        <th>Estado</th>
+                        <th>Elementos</th>
+                        <th>Activo</th>
+                        <th>Versiones</th>
+                        <th>Total encontrado</th>
+                        <th>Acceso</th>
+                    </tr>
+                </thead>
+                <tbody id="librariesTableBody">
+                    <tr>
+                        <td colspan="9" class="table-empty-cell">Cargando bibliotecas…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    </section>
+
+</main>
+
+<!-- 7. Interactive Version Map Popover Modal -->
+<div 
+    class="version-popover hidden" 
+    id="versionMapModal" 
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="versionMapTitle"
+>
+    <div class="version-box">
+        <header>
+            <div>
+                <h2 id="versionMapTitle">
+                    <i class="fa-solid fa-layer-group"></i> Mapa de versiones
+                </h2>
+                <p id="versionMapLocation">—</p>
+            </div>
+            <button type="button" id="btnCloseVersionMap" class="btn-close-modal" aria-label="Cerrar modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+
+        <div class="version-summary">
+            <span>Mapeadas <strong id="versionsMapped">0</strong></span>
+            <span class="keep">Conservar <strong id="versionsKeep">0</strong></span>
+            <span class="candidate">Candidatas futuras <strong id="versionsDelete">0</strong></span>
+            <span>Recuperable estimado <strong id="versionsBytes">0 B</strong></span>
+        </div>
+
+        <div class="version-list-wrap">
+            <table class="version-table">
+                <thead>
+                    <tr>
+                        <th>Versión</th>
+                        <th>Posición</th>
+                        <th>Tamaño</th>
+                        <th>Modificación</th>
+                        <th>Modificado por</th>
+                        <th>Recomendación</th>
+                    </tr>
+                </thead>
+                <tbody id="versionMapBody">
+                    <tr>
+                        <td colspan="6" class="table-empty-cell">Cargando versiones…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <span><i class="fa-solid fa-shield-halved"></i> Plan de análisis: conservar la actual y las 2 anteriores. No se elimina contenido.</span>
+            <a id="versionFolderUrl" href="#" target="_blank" rel="noopener">
+                <i class="fa-solid fa-folder-open"></i> Abrir ubicación en SharePoint
+            </a>
+        </footer>
+    </div>
+</div>
+
+<!-- 8. Interactive Version Pruning & Simulation Modal -->
+<div 
+    class="pruning-modal-overlay hidden" 
+    id="pruningModal" 
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="pruningModalTitle"
+>
+    <div class="pruning-modal-card">
+        <header class="pruning-modal-header">
+            <div class="pruning-modal-header-left">
+                <div class="pruning-modal-icon">
+                    <i class="fa-solid fa-broom"></i>
+                </div>
+                <div>
+                    <h2 id="pruningModalTitle">Simulación de Limpieza de Versiones</h2>
+                    <p id="pruningModalSubtitle">Analizando versiones en {{ site.name }}…</p>
+                </div>
+            </div>
+            <button type="button" id="btnClosePruningModal" class="btn-close-modal" aria-label="Cerrar modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+
+        <div class="pruning-modal-body">
+            <!-- Progress Section -->
+            <div id="pruningProgressArea" class="pruning-progress-area">
+                <div class="pruning-progress-info">
+                    <span id="pruningCurrentFile" class="pruning-current-file">Iniciando análisis concurrente multihilo…</span>
+                    <span id="pruningPercentage" class="pruning-pct">0%</span>
+                </div>
+                <div class="pruning-progress-bar-bg">
+                    <div id="pruningProgressBarFill" class="pruning-progress-bar-fill" style="width: 0%;"></div>
+                </div>
+
+                <div class="pruning-stats-grid">
+                    <div class="pruning-stat-box">
+                        <span class="stat-label">Archivos evaluados</span>
+                        <strong id="statPruningFiles">0 / 0</strong>
+                    </div>
+                    <div class="pruning-stat-box">
+                        <span class="stat-label" id="statPruningVersionsLabel">Versiones a depurar</span>
+                        <strong id="statPruningVersions" class="stat-highlight-red">0</strong>
+                    </div>
+                    <div class="pruning-stat-box">
+                        <span class="stat-label" id="statPruningGbLabel">GB que se liberarán</span>
+                        <strong id="statPruningGb" class="stat-highlight-green">0.0000 GB</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="pruningResultArea" class="pruning-result-area hidden">
+                <div class="pruning-result-alert" id="pruningResultAlert">
+                    <div class="alert-icon-check" id="pruningResultIcon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <h4 id="pruningResultTitle">Resultado de la Simulación</h4>
+                        <p id="pruningResultMessage" class="pruning-result-text"></p>
+                    </div>
+                </div>
+                <div class="pruning-result-meta" id="pruningResultMeta"></div>
+            </div>
+        </div>
+
+        <footer class="pruning-modal-footer">
+            <span class="pruning-security-footnote" id="pruningSecurityFootnote">
+                <i class="fa-solid fa-shield-halved"></i>
+                Modo Simulación Seguro: ninguna versión ha sido eliminada de SharePoint.
+            </span>
+            <button type="button" id="btnOkPruning" class="btn-modal-ok">Aceptar</button>
+        </footer>
+    </div>
+</div>
+
+<!-- 9. Modal de Segunda Confirmación para Modo Real de SharePoint -->
+<div 
+    class="pruning-modal-overlay hidden" 
+    id="confirmRealModeModal" 
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="confirmRealModalTitle"
+>
+    <div class="confirm-real-modal-card">
+        <header class="confirm-real-modal-header">
+            <div class="confirm-real-icon-warning">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <h3 id="confirmRealModalTitle">¿Activar Modo Real de Eliminación?</h3>
+                <p>2da Confirmación de Seguridad — Microsoft SharePoint M365</p>
+            </div>
+            <button type="button" id="btnCloseConfirmRealModal" class="btn-close-modal" aria-label="Cerrar modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+
+        <div class="confirm-real-modal-body">
+            <div class="confirm-real-alert-box">
+                <h4><i class="fa-solid fa-triangle-exclamation"></i> Advertencia de Impacto en SharePoint</h4>
+                <p>Está a punto de desactivar el modo de simulación para el sitio <strong>{{ site.name }}</strong>.</p>
+                <ul class="confirm-real-bullets">
+                    <li>Al ejecutar la limpieza con el interruptor apagado, la señal se enviará directamente a <strong>Microsoft Graph API</strong>.</li>
+                    <li>Las versiones anteriores que excedan el límite conservado serán <strong>eliminadas de forma permanente e irreversible</strong> en Microsoft 365.</li>
+                    <li>La versión actual de cada documento se mantendrá <strong>100% protegida e intacta</strong>.</li>
+                    <li>Esta acción liberará espacio de almacenamiento real en la cuota de SharePoint.</li>
+                </ul>
+            </div>
+            <p class="confirm-real-prompt">¿Desea apagar la simulación y continuar sobre el entorno real de SharePoint?</p>
+        </div>
+
+        <footer class="confirm-real-modal-footer">
+            <button type="button" id="btnCancelRealMode" class="btn-cancel-real">
+                <i class="fa-solid fa-shield"></i> Mantener en Simulación
+            </button>
+            <button type="button" id="btnConfirmRealMode" class="btn-confirm-real">
+                <i class="fa-solid fa-bolt"></i> Sí, Activar Modo Real
+            </button>
+        </footer>
+    </div>
+</div>
+
+<!-- 10. Modal de Programación Automática e Historial de Limpieza del Sitio -->
+<div class="pruning-modal-overlay hidden" id="sitePruningLogsModal" role="dialog" aria-modal="true" aria-labelledby="sitePruningLogsTitle">
+    <div class="pruning-modal-card" style="max-width: 880px; width: 95%;">
+        <header class="pruning-modal-header">
+            <div class="pruning-modal-title-wrap">
+                <div class="pruning-modal-icon" style="background:var(--purple-bg); color:var(--purple-text);">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div>
+                    <h3 id="sitePruningLogsTitle">Programación e Historial de Limpieza</h3>
+                    <p>{{ site.name }} — Regla automática y registros procesados</p>
+                </div>
+            </div>
+            <button type="button" id="btnCloseSiteLogsModal" class="btn-close-modal" aria-label="Cerrar modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+
+        <div class="pruning-modal-body" style="max-height: 70vh; overflow-y: auto;">
+            <div id="siteScheduleSummaryBox" style="background:var(--surface-card-alt); border:1px solid var(--border-card); border-radius:10px; padding:14px; margin-bottom:16px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                    <div id="siteScheduleDetails" style="font-size:0.86rem; color:var(--text-secondary);">
+                        Cargando programación…
+                    </div>
+                    <div id="siteScheduleAdminEditWrap" class="hidden" style="display:flex; align-items:center; gap:8px;">
+                        <label for="siteScheduleKeepInput" style="font-size:0.8rem; color:var(--text-muted);">Conservar (auto):</label>
+                        <input type="number" id="siteScheduleKeepInput" min="1" max="100" value="10" style="width:68px; padding:5px 8px; border-radius:6px; border:1px solid var(--border-line); background:var(--surface-input); color:var(--text-primary);">
+                        <button type="button" id="btnSaveSiteScheduleKeep" class="btn-modal-ok" style="padding:6px 12px; font-size:0.8rem;">Guardar</button>
+                    </div>
+                </div>
+                <div id="siteScheduleEditMsg" style="font-size:0.78rem; margin-top:6px; color:var(--green-text);"></div>
+            </div>
+
+            <h4 style="margin:0 0 10px; font-size:0.92rem; color:var(--text-primary);">Últimas ejecuciones</h4>
+            <div style="overflow-x:auto;">
+                <table class="data-table" style="width:100%; font-size:0.82rem;">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Origen</th>
+                            <th>Modo</th>
+                            <th>Vers.</th>
+                            <th>Afectados</th>
+                            <th>Podadas</th>
+                            <th>GB</th>
+                            <th>Registros</th>
+                        </tr>
+                    </thead>
+                    <tbody id="siteLogsTableBody">
+                        <tr><td colspan="8">Cargando historial…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="siteLogItemsSection" class="hidden" style="margin-top:16px; border-top:1px solid var(--border-subtle); padding-top:12px;">
+                <h4 id="siteLogItemsHeading" style="margin:0 0 8px; font-size:0.88rem; color:var(--blue-text);">Detalle de archivos/versiones</h4>
+                <div style="max-height:220px; overflow-y:auto;">
+                    <table class="data-table" style="width:100%; font-size:0.79rem;">
+                        <thead>
+                            <tr>
+                                <th>Archivo</th>
+                                <th>Versión</th>
+                                <th>Tamaño</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="siteLogItemsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer class="pruning-modal-footer">
+            <span class="pruning-security-footnote">
+                <i class="fa-solid fa-shield-halved"></i> Historial persistente en base de datos SQLite.
+            </span>
+            <button type="button" id="btnOkSiteLogs" class="btn-modal-ok">Cerrar</button>
+        </footer>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=20"></script>
+<script src="{{ url_for('static', filename='js/sse_listener.js') }}?v=19"></script>
+{% endblock %}

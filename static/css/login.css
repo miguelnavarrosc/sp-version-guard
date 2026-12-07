@@ -1,0 +1,386 @@
+/* ==========================================================================
+   SP_System - Login CSS
+   Centered institutional login matching SysAlm dark theme
+   ========================================================================== */
+
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 20%, #162445 0%, #0b1329 70%, #070c1b 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle background glow effect */
+.login-page::before {
+    content: '';
+    position: absolute;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 36px;
+    background: #142036;
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-logo {
+    display: inline-grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    font-size: 28px;
+    background: linear-gradient(145deg, #3b82f6, #6366f1);
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+    margin-bottom: 18px;
+}
+
+.login-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+    margin-bottom: 6px;
+}
+
+.login-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.login-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: #172a48;
+    border: 1px solid #28446c;
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Form Styles */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--text-subtle);
+    font-size: 14px;
+    pointer-events: none;
+    transition: color 0.15s ease;
+}
+
+.input-wrap input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px 0 42px;
+    background: var(--surface-input);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.input-wrap input:focus {
+    border-color: var(--blue-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    background: #0f1a30;
+}
+
+.input-wrap input:focus + .input-icon,
+.input-wrap input:focus ~ .input-icon {
+    color: var(--blue-accent);
+}
+
+.input-wrap input::placeholder {
+    color: #4b5d78;
+}
+
+/* Error Banner */
+.alert-error {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: rgba(64, 27, 38, 0.85);
+    border: 1px solid #8e3041;
+    color: #fda4af;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.alert-error.hidden {
+    display: none;
+}
+
+/* Submit Button */
+.btn-submit {
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(145deg, #3b82f6, #2563eb);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+    margin-top: 6px;
+}
+
+.btn-submit:hover:not(:disabled) {
+    background: linear-gradient(145deg, #4f91ff, #1d4ed8);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+}
+
+.btn-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: spin 0.8s linear infinite;
+}
+
+.btn-submit.loading .btn-spinner {
+    display: inline-block;
+}
+
+.btn-submit.loading .btn-text {
+    opacity: 0.8;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Login Footer */
+.login-footer {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.login-footer p.institution {
+    color: #71839d;
+}
+
+.login-hint {
+    background: #0d172a;
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.login-hint code {
+    color: #60a5fa;
+    background: #172540;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* Floating theme toggle on Login page */
+.login-theme-corner {
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    z-index: 100;
+}
+
+/* ==========================================================================
+   PUCP Institutional Theme for Login (Skill-ColoresFront.md)
+   ========================================================================== */
+
+[data-theme="pucp"] .login-page {
+    background: #e6eaf2;
+}
+
+[data-theme="pucp"] .login-page::before {
+    display: none;
+}
+
+[data-theme="pucp"] .login-card {
+    background: #ffffff;
+    border: 1px solid #d4dce9;
+    border-radius: 18px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04), 0 12px 40px rgba(0, 0, 0, 0.10);
+    padding: 44px 40px 40px;
+}
+
+[data-theme="pucp"] .login-logo {
+    background: #0c2d5c;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(12, 45, 92, 0.25);
+}
+
+[data-theme="pucp"] .login-header h2 {
+    color: #0c2d5c;
+}
+
+[data-theme="pucp"] .login-header h2 span.tag-m365 {
+    background: #eef3fb;
+    color: #0c2d5c;
+    border: 1px solid #b8cee8;
+}
+
+[data-theme="pucp"] .login-header p {
+    color: #5a6b80;
+}
+
+[data-theme="pucp"] .login-badge {
+    background: #eef3fb;
+    border: 1px solid #b8cee8;
+    color: #0c2d5c;
+}
+
+[data-theme="pucp"] .form-group label {
+    color: #2d3a4a;
+}
+
+[data-theme="pucp"] .input-icon {
+    color: #9aafc6;
+}
+
+[data-theme="pucp"] .input-wrap input {
+    background: #f8fafc;
+    border: 1.5px solid #d4dce9;
+    border-radius: 10px;
+    color: #2d3a4a;
+}
+
+[data-theme="pucp"] .input-wrap input:focus {
+    border-color: #0c2d5c;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(12, 45, 92, 0.09);
+}
+
+[data-theme="pucp"] .input-wrap input:focus + .input-icon,
+[data-theme="pucp"] .input-wrap input:focus ~ .input-icon {
+    color: #0c2d5c;
+}
+
+[data-theme="pucp"] .input-wrap input::placeholder {
+    color: #aab8cb;
+}
+
+[data-theme="pucp"] .alert-error {
+    background: #fef0f0;
+    border: 1px solid #f0a8a8;
+    color: #b01c1c;
+}
+
+[data-theme="pucp"] .btn-submit {
+    background: #0c2d5c;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(12, 45, 92, 0.25);
+}
+
+[data-theme="pucp"] .btn-submit:hover:not(:disabled) {
+    background: #163d73;
+    box-shadow: 0 6px 18px rgba(12, 45, 92, 0.35);
+}
+
+[data-theme="pucp"] .login-footer {
+    border-top: 1px solid #d4dce9;
+}
+
+[data-theme="pucp"] .login-footer p.institution {
+    color: #5a6b80;
+}
+
+[data-theme="pucp"] .login-hint {
+    background: #f8fafc;
+    border: 1px dashed #d4dce9;
+    color: #5a6b80;
+}
+
+[data-theme="pucp"] .login-hint code {
+    color: #0c2d5c;
+    background: #eef3fb;
+    border: 1px solid #b8cee8;
+}
+

@@ -1,0 +1,28 @@
+# Credenciales y secretos (NUNCA subir a GitHub)
+config/graph_credentials.json
+config/.master.key
+.env
+.env.production
+
+# Base de datos SQLite y archivos temporales WAL/SHM
+data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Entorno virtual y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs, cookies, notas internas y respaldos locales
+*.log
+cookies.txt
+SP_System.zip
+DESPLIEGUE_*.md
+README_PRODUCCION.md
+LOOP_ORQUESTACION.md
+.agents/
+Alias
